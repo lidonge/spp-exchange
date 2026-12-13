@@ -1,0 +1,76 @@
+{
+ "name": "s42-accountant-events",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "checkpoints": [
+  {
+   "id": "created-0",
+   "action": {
+    "kind": "CREATED",
+    "partition": 0
+   }
+  },
+  {
+   "id": "rejected-1",
+   "action": {
+    "kind": "REJECTED",
+    "partition": 1
+   }
+  },
+  {
+   "id": "updated-2",
+   "action": {
+    "kind": "UPDATED",
+    "partition": 0
+   }
+  },
+  {
+   "id": "canceled-3",
+   "action": {
+    "kind": "CANCELED",
+    "partition": 1
+   }
+  },
+  {
+   "id": "trade-4",
+   "action": {
+    "kind": "TRADE",
+    "partition": 0
+   }
+  },
+  {
+   "id": "submitted-5",
+   "action": {
+    "kind": "SUBMITTED",
+    "partition": 1
+   }
+  },
+  {
+   "id": "other-6",
+   "action": {
+    "kind": "OTHER",
+    "partition": 0
+   }
+  },
+  {
+   "id": "created-7",
+   "action": {
+    "kind": "CREATED",
+    "partition": 1
+   }
+  },
+  {
+   "id": "accountant-kyc-0",
+   "action": {
+    "kind": "KYC_LEVEL_UPDATED",
+    "partition": 0
+   }
+  },
+  {
+   "id": "accountant-kyc-1",
+   "action": {
+    "kind": "KYC_LEVEL_UPDATED",
+    "partition": 1
+   }
+  }
+ ]
+}

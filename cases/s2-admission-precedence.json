@@ -1,0 +1,58 @@
+{
+  "name": "s2-admission-precedence",
+  "description": "Gateway notional and balance precede engine tick and time-in-force checks.",
+  "pairs": [
+    {
+      "pair": "BTC_USDT",
+      "leftFraction": "0.001",
+      "rightFraction": "0.01",
+      "minOrder": "1",
+      "maxOrder": "1000"
+    }
+  ],
+  "users": {
+    "alice": {
+      "balances": {
+        "USDT": "100"
+      }
+    }
+  },
+  "commands": [
+    {
+      "op": "new",
+      "ref": "too-big",
+      "user": "alice",
+      "side": "BID",
+      "qty": "1",
+      "price": "1000.001",
+      "tif": "FOK"
+    },
+    {
+      "op": "new",
+      "ref": "underfunded",
+      "user": "alice",
+      "side": "BID",
+      "qty": "1",
+      "price": "101.001",
+      "tif": "FOK"
+    },
+    {
+      "op": "new",
+      "ref": "tick-before-tif",
+      "user": "alice",
+      "side": "BID",
+      "qty": "0.5015",
+      "price": "100",
+      "tif": "FOK"
+    },
+    {
+      "op": "new",
+      "ref": "balance-before-tif",
+      "user": "alice",
+      "side": "BID",
+      "qty": "1",
+      "price": "101",
+      "tif": "FOK"
+    }
+  ]
+}

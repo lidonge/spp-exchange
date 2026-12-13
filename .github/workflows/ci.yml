@@ -1,0 +1,42 @@
+# CI: build the S++ sources with the public Basic SDK (lidonge/spp-basic main) and replay every
+# recorded case on the generated code, single process, embedded H2.
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: lidonge/spp-basic
+          ref: main
+          path: spp-basic
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: spp-basic/pom.xml
+      - name: Build the Basic SDK (CLI and its modules, tests skipped)
+        working-directory: spp-basic
+        run: mvn -B -q -Pbasic -pl :spp-basic-cli -am install -DskipTests
+      - name: Replay the core trading cases (Basic runtime test)
+        env:
+          SPP_BASIC_DIR: ${{ github.workspace }}/spp-basic
+          SPP_WORK: ${{ runner.temp }}/exchange
+        run: scripts/test-core.sh
+      - name: Build and replay the S++ Exchange cases
+        env:
+          BASIC_CLI_JAR: ${{ github.workspace }}/spp-basic/sdk-tools/basic-cli/target/spp-basic-cli-1.0-SNAPSHOT.jar
+          SPP_WORK: ${{ runner.temp }}/exchange
+        run: scripts/test.sh

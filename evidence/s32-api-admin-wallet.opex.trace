@@ -1,0 +1,14 @@
+{"opexCommit":"c246a3cf6d1662a2e6048fc7a247add3a91c767e"}
+{"result":"DONE","reply":["1|system|BTC|20|0|0","1|system|ETH|0|0|3","1|system|USDT|1000|50|0","alice|Alice|Anderson|BTC|1|0|0","alice|Alice|Anderson|USDT|100|10|2","bob|Bob|BTC|0.25|0|0","bob|Bob|USDT|5|0|0","carol|Carol|Clark|ETH|7|0|0"],"id":"wallets-default"}
+{"result":"DONE","reply":["1|system|USDT|1000|50|0","alice|Alice|Anderson|USDT|100|10|2","bob|Bob|USDT|5|0|0"],"id":"wallets-currency"}
+{"result":"DONE","reply":["alice|Alice|Anderson|BTC|1|0|0","alice|Alice|Anderson|USDT|100|10|2"],"id":"wallets-owner"}
+{"result":"DONE","reply":["alice|Alice|Anderson|BTC|1|0|0"],"id":"wallets-owner-currency"}
+{"result":"DONE","reply":[],"id":"wallets-owner-page-exhausted"}
+{"result":"DONE","reply":[],"id":"wallets-zero-limit"}
+{"result":"DONE","reply":[],"id":"wallets-missing-owner"}
+{"result":"DONE","reply":[],"id":"wallets-missing-currency"}
+{"result":"DONE","reply":["alice|Alice|Anderson|BTC|1|0|0","alice|Alice|Anderson|USDT|100|10|2","bob|Bob|BTC|0.25|0|0","bob|Bob|USDT|5|0|0","carol|Carol|Clark|ETH|7|0|0"],"id":"wallets-no-system"}
+{"result":"DONE","reply":["1|system|BTC|20|0|0","1|system|ETH|0|0|3","1|system|USDT|1000|50|0"],"id":"wallets-system"}
+{"result":"DONE","reply":[],"id":"wallets-system-excluded"}
+{"result":"DONE","reply":["BTC:20","USDT:1050"],"id":"system-total"}
+{"result":"DONE","reply":["BTC:1.25","USDT:117","ETH:0"],"id":"users-total"}

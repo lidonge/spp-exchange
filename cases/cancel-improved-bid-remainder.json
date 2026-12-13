@@ -1,0 +1,15 @@
+{
+  "name": "cancel-improved-bid-remainder",
+  "pairs": [{"pair": "BTC_USDT", "leftFraction": "0.001", "rightFraction": "0.01"}],
+  "users": {
+    "alice": {"balances": {"BTC": "2"}},
+    "bob": {"balances": {"USDT": "220"}},
+    "carol": {"balances": {}}
+  },
+  "commands": [
+    {"op": "new", "ref": "a", "user": "alice", "side": "ASK", "qty": "1", "price": "100"},
+    {"op": "new", "ref": "b", "user": "bob", "side": "BID", "qty": "2", "price": "110"},
+    {"op": "cancel", "ref": "b", "user": "carol"},
+    {"op": "cancel", "ref": "b", "user": "bob"}
+  ]
+}

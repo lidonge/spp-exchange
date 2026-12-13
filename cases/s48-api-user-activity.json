@@ -1,0 +1,97 @@
+{
+ "name": "s48-api-user-activity",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "tables": {},
+  "activity": {
+   "alice": {
+    "balance": [
+     {
+      "date": "2026-01-03",
+      "totalAmount": "100.0123456789012345"
+     },
+     {
+      "date": "2026-01-01",
+      "totalAmount": "12"
+     },
+     {
+      "date": "2026-01-01",
+      "totalAmount": "13"
+     }
+    ],
+    "withdraw": [
+     {
+      "date": "2026-01-03",
+      "totalAmount": "-0.25"
+     }
+    ],
+    "deposit": [
+     {
+      "date": "2026-01-05",
+      "totalAmount": "8"
+     },
+     {
+      "date": "2026-01-03",
+      "totalAmount": "4"
+     }
+    ],
+    "trade": [
+     {
+      "date": "2026-01-02",
+      "totalAmount": "88"
+     },
+     {
+      "date": "2026-01-03",
+      "totalAmount": "12.25"
+     }
+    ]
+   },
+   "bob": {
+    "trade": [
+     {
+      "date": "2026-01-02",
+      "totalAmount": "100"
+     }
+    ]
+   },
+   "carol": {
+    "balance": [
+     {
+      "date": "2026-01-03",
+      "totalAmount": "0"
+     }
+    ]
+   }
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "activity-alice",
+   "action": {
+    "method": "apiUserActivity",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "activity-bob",
+   "action": {
+    "method": "apiUserActivity",
+    "user": "bob"
+   }
+  },
+  {
+   "id": "activity-carol",
+   "action": {
+    "method": "apiUserActivity",
+    "user": "carol"
+   }
+  },
+  {
+   "id": "activity-missing",
+   "action": {
+    "method": "apiUserActivity",
+    "user": "missing"
+   }
+  }
+ ]
+}

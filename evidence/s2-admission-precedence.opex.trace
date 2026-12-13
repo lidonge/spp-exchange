@@ -1,0 +1,4 @@
+{"step":1,"result":"REJECT NOTIONAL","events":[],"fills":[],"orders":{},"balances":{"alice|BTC":"0 / 0","alice|USDT":"100 / 0","platform|BTC":"0 / 0","platform|USDT":"0 / 0"},"depth":[],"raw":[{"ev":"gateway.reject","reason":"NOTIONAL"}]}
+{"step":2,"result":"REJECT BALANCE","events":[],"fills":[],"orders":{},"balances":{"alice|BTC":"0 / 0","alice|USDT":"100 / 0","platform|BTC":"0 / 0","platform|USDT":"0 / 0"},"depth":[],"raw":[{"ev":"gateway.reject","reason":"BALANCE"}]}
+{"step":3,"result":"REJECT TICK","events":[],"fills":[],"orders":{},"balances":{"alice|BTC":"0 / 0","alice|USDT":"100 / 0","platform|BTC":"0 / 0","platform|USDT":"0 / 0"},"depth":[],"raw":[{"ev":"gateway.reject","reason":"TICK"}]}
+{"step":4,"result":"REJECT BALANCE","events":[],"fills":[],"orders":{},"balances":{"alice|BTC":"0 / 0","alice|USDT":"100 / 0","platform|BTC":"0 / 0","platform|USDT":"0 / 0"},"depth":[],"raw":[{"ev":"gateway.reject","reason":"BALANCE"}]}

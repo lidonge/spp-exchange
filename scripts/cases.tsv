@@ -1,0 +1,14 @@
+# case	domain directory under spp/	harness class under tests/<domain>/
+s29-api-history	wallethistory	ApiHistoryHarness
+s32-api-admin-wallet	wallethistory	ApiHistoryHarness
+s39-wallet-admin-transactions	wallethistory	ApiHistoryHarness
+s46-api-payment-history-counts	wallethistory	ApiHistoryHarness
+s30-api-user-swaps	wallethistory	ApiHistoryHarness
+s36-binance-wallet-estimated-value	walletvaluation	WalletValuationHarness
+s38-wallet-legacy-transaction-history	walletlegacyhistory	LegacyHistoryHarness
+s41-wallet-withdraw-detail	walletwithdraw	WalletWithdrawHarness
+s45-api-withdraw-detail	walletwithdraw	WalletWithdrawHarness
+s48-api-user-activity	apiactivity	ApiActivityHarness
+s51-api-payment-history	apipayments	ApiPaymentHarness
+s42-accountant-events	accountantevents	AccountantEventsHarness
+s43-accountant-currency-price-job	accountantpricing	AccountantPricingHarness

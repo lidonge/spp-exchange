@@ -1,0 +1,803 @@
+{
+ "name": "s46-api-payment-history-counts",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2,
+     "display_order": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4,
+     "display_order": 1
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0,
+     "display_order": 3
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice|Anderson",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol|Clark",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "dora",
+     "title": "Dora|Dunn",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "1",
+     "title": "system",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "1",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "10",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "2",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "7",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "1000",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "20",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "CASHOUT",
+     "currency": "ETH",
+     "balance": "3",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.25",
+     "version": 0
+    }
+   ],
+   "wallet_stat_exclusion": [
+    {
+     "wallet_id": 6
+    }
+   ],
+   "transaction": [
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-1",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-2",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-3",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "4",
+     "dest_amount": "4",
+     "transfer_ref": "trade-1",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-03 12:00:00",
+     "description": "fill 1"
+    },
+    {
+     "source_wallet": 3,
+     "dest_wallet": 11,
+     "source_amount": "0.5",
+     "dest_amount": "0.5",
+     "transfer_ref": "trade-2",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-04 12:00:00"
+    },
+    {
+     "source_wallet": 7,
+     "dest_wallet": 1,
+     "source_amount": "20",
+     "dest_amount": "20",
+     "transfer_ref": "trade-3",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-05 12:00:00",
+     "description": "fill 3"
+    },
+    {
+     "source_wallet": 2,
+     "dest_wallet": 1,
+     "source_amount": "2.5",
+     "dest_amount": "2.5",
+     "transfer_ref": "trade-4",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-06 12:00:00",
+     "description": "fill 4"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 7,
+     "source_amount": "8",
+     "dest_amount": "8",
+     "transfer_ref": "swap-1",
+     "transfer_category": "SWAP",
+     "transaction_date": "2026-01-06 13:00:00",
+     "description": "swap"
+    },
+    {
+     "source_wallet": 11,
+     "dest_wallet": 3,
+     "source_amount": "0.25",
+     "dest_amount": "0.25",
+     "transfer_ref": "trade-5",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-07 12:00:00",
+     "description": "fill 5"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "12345678901234567.89",
+     "dest_amount": "12345678901234567.89",
+     "transfer_ref": "trade-wide",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-09 12:00:00",
+     "description": "wide"
+    }
+   ],
+   "user_transaction": [
+    {
+     "uuid": "u1",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "100.456",
+     "balance_change": "100.456",
+     "category": "DEPOSIT",
+     "description": "first deposit",
+     "date": "2026-01-02 10:00:00"
+    },
+    {
+     "uuid": "u2",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "90.129",
+     "balance_change": "-10.327",
+     "category": "TRADE",
+     "description": "buy",
+     "date": "2026-01-03 11:00:00"
+    },
+    {
+     "uuid": "u3",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.12345",
+     "balance_change": "0.12345",
+     "category": "TRADE",
+     "description": "btc leg",
+     "date": "2026-01-03 12:00:00"
+    },
+    {
+     "uuid": "u4",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "80",
+     "balance_change": "-10.129",
+     "category": "WITHDRAW",
+     "description": null,
+     "date": "2026-01-04 09:30:00"
+    },
+    {
+     "uuid": "u5",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "ETH",
+     "balance": "3.9",
+     "balance_change": "1.5",
+     "category": "SWAP",
+     "description": "swap in",
+     "date": "2026-01-04 18:00:00"
+    },
+    {
+     "uuid": "u6",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "70.9999",
+     "balance_change": "-9",
+     "category": "TRADE",
+     "description": "buy 2",
+     "date": "2026-01-05 08:00:00"
+    },
+    {
+     "uuid": "u7",
+     "owner_id": 2,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "5",
+     "balance_change": "5",
+     "category": "DEPOSIT",
+     "description": "bob deposit",
+     "date": "2026-01-03 10:00:00"
+    },
+    {
+     "uuid": "u8",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.004",
+     "balance_change": "-70",
+     "category": "FEE",
+     "description": "dust",
+     "date": "2026-01-06 07:00:00"
+    },
+    {
+     "uuid": "u20",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.00456",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 0",
+     "date": "2026-01-07 01:00:00"
+    },
+    {
+     "uuid": "u21",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.000123",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 1",
+     "date": "2026-01-07 02:00:00"
+    },
+    {
+     "uuid": "u22",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.007",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 2",
+     "date": "2026-01-07 03:00:00"
+    },
+    {
+     "uuid": "u23",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.00705",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 3",
+     "date": "2026-01-07 04:00:00"
+    },
+    {
+     "uuid": "u24",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.0301",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 4",
+     "date": "2026-01-07 05:00:00"
+    },
+    {
+     "uuid": "u25",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "12.3456",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 5",
+     "date": "2026-01-07 06:00:00"
+    },
+    {
+     "uuid": "u26",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.00004567",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 6",
+     "date": "2026-01-07 07:00:00"
+    },
+    {
+     "uuid": "u27",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.00009",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 7",
+     "date": "2026-01-07 08:00:00"
+    },
+    {
+     "uuid": "u28",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "ETH",
+     "balance": "0.9",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 8",
+     "date": "2026-01-07 09:00:00"
+    },
+    {
+     "uuid": "u29",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.0000000012",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 9",
+     "date": "2026-01-07 10:00:00"
+    },
+    {
+     "uuid": "u30",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "12345678901234567.891",
+     "balance_change": "12345678901234567.891",
+     "category": "TRADE",
+     "description": "wide",
+     "date": "2026-01-08 01:00:00"
+    }
+   ],
+   "deposits": [
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d1",
+     "currency": "USDT",
+     "amount": "50",
+     "transaction_ref": "r1",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-02 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d2",
+     "currency": "USDT",
+     "amount": "25.5",
+     "transaction_ref": "r2",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-05 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d3",
+     "currency": "BTC",
+     "amount": "0.5",
+     "transaction_ref": "r3",
+     "source_address": "addr-b",
+     "status": "INVALID",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-03 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d4",
+     "currency": "USDT",
+     "amount": "1",
+     "transaction_ref": "r4",
+     "source_address": "addr-c",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-04 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d5",
+     "currency": "USDT",
+     "amount": "3",
+     "transaction_ref": "r5",
+     "source_address": "addr-a",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-07 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d6",
+     "currency": "BTC",
+     "amount": "0.2",
+     "transaction_ref": "r6",
+     "source_address": "addr-d",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-08 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d7",
+     "currency": "USDT",
+     "amount": "98765432109876543.21",
+     "transaction_ref": "r7",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-09 09:00:00"
+    }
+   ],
+   "withdraws": [
+    {
+     "uuid": "alice",
+     "applied_fee": "0.5",
+     "dest_address": "dest-x",
+     "dest_transaction_ref": "h1",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd1",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "30",
+     "status": "DONE",
+     "create_date": "2026-01-03 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd2",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "20",
+     "status": "REQUESTED",
+     "create_date": "2026-01-03 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0.25",
+     "dest_address": "dest-y",
+     "dest_transaction_ref": "h3",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd3",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "7.25",
+     "status": "REQUESTED",
+     "create_date": "2026-01-06 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd4",
+     "currency": "BTC",
+     "wallet": 3,
+     "amount": "0.1",
+     "status": "DONE",
+     "create_date": "2026-01-04 10:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd5",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "2",
+     "status": "DONE",
+     "create_date": "2026-01-04 11:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0.1",
+     "dest_address": "dest-z",
+     "dest_transaction_ref": "h6",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd6",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "1.5",
+     "status": "ACCEPTED",
+     "create_date": "2026-01-07 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-w",
+     "dest_transaction_ref": "h7",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd7",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "4",
+     "status": "REJECTED",
+     "create_date": "2026-01-08 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-v",
+     "dest_transaction_ref": "h8",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd8",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "12345678901234567.89",
+     "status": "DONE",
+     "create_date": "2026-01-09 10:00:00"
+    }
+   ],
+   "reserved_transfer": [
+    {
+     "reserve_number": "r1",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "100",
+     "reserved_dest_amount": "0.0016",
+     "reserve_date": "2026-01-02 08:00:00",
+     "exp_date": "2026-01-02 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    },
+    {
+     "reserve_number": "r2",
+     "source_symbol": "BTC",
+     "dest_symbol": "USDT",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "0.1",
+     "reserved_dest_amount": "6000",
+     "reserve_date": "2026-01-03 08:00:00",
+     "exp_date": "2026-01-03 08:05:00",
+     "status": "Expired",
+     "rate": "60000"
+    },
+    {
+     "reserve_number": "r3",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "bob",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "bob",
+     "source_amount": "50",
+     "reserved_dest_amount": "0.0008",
+     "reserve_date": "2026-01-04 08:00:00",
+     "status": "Created"
+    },
+    {
+     "reserve_number": "r4",
+     "source_symbol": "USDT",
+     "dest_symbol": "ETH",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "10",
+     "reserved_dest_amount": "0.5",
+     "reserve_date": "2026-01-05 08:00:00",
+     "exp_date": "2026-01-05 08:05:00",
+     "status": "Created",
+     "rate": "0.05"
+    },
+    {
+     "reserve_number": "r5",
+     "source_symbol": "BTC",
+     "dest_symbol": "ETH",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "carol",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "carol",
+     "source_amount": "1",
+     "reserved_dest_amount": "20",
+     "reserve_date": "2026-01-06 08:00:00",
+     "exp_date": "2026-01-06 08:05:00",
+     "status": "Committed",
+     "rate": "20"
+    },
+    {
+     "reserve_number": "r6",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "5",
+     "reserved_dest_amount": "0.00008",
+     "reserve_date": "2026-01-07 08:00:00",
+     "exp_date": "2026-01-07 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    },
+    {
+     "reserve_number": "r7",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "12345678901234567.89",
+     "reserved_dest_amount": "0.0016",
+     "reserve_date": "2026-01-09 08:00:00",
+     "exp_date": "2026-01-09 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    }
+   ]
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "deposit-count-unknown-user",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "missing"
+   }
+  },
+  {
+   "id": "deposit-count-reversed-range",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "alice",
+    "startTime": "2026-01-07T00:00:00",
+    "endTime": "2026-01-01T00:00:00"
+   }
+  },
+  {
+   "id": "deposit-count-missing-currency",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "alice",
+    "currency": "XRP"
+   }
+  },
+  {
+   "id": "withdraw-count-unknown-user",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "missing"
+   }
+  },
+  {
+   "id": "withdraw-count-reversed-range",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice",
+    "startTime": "2026-01-07T00:00:00",
+    "endTime": "2026-01-01T00:00:00"
+   }
+  },
+  {
+   "id": "withdraw-count-missing-currency",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice",
+    "currency": "XRP"
+   }
+  },
+  {
+   "id": "withdraw-count-status-without-currency",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice",
+    "status": "REQUESTED"
+   }
+  }
+ ]
+}

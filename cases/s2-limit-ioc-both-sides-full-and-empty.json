@@ -1,0 +1,19 @@
+{
+  "name": "s2-limit-ioc-both-sides-full-and-empty",
+  "pairs": [{"pair": "BTC_USDT", "leftFraction": "0.001", "rightFraction": "0.01"}],
+  "users": {
+    "alice": {"balances": {"BTC": "2"}},
+    "bob": {"balances": {"USDT": "300"}},
+    "carol": {"balances": {"USDT": "100"}},
+    "dave": {"balances": {"USDT": "100"}},
+    "erin": {"balances": {"BTC": "1"}}
+  },
+  "commands": [
+    {"op": "new", "ref": "ask-maker", "user": "alice", "side": "ASK", "qty": "1", "price": "100"},
+    {"op": "new", "ref": "bid-maker", "user": "dave", "side": "BID", "qty": "1", "price": "99"},
+    {"op": "new", "ref": "bid-ioc-full", "user": "bob", "side": "BID", "qty": "1", "price": "100", "tif": "IOC"},
+    {"op": "new", "ref": "bid-ioc-empty", "user": "carol", "side": "BID", "qty": "1", "price": "99", "tif": "IOC"},
+    {"op": "new", "ref": "ask-ioc-full", "user": "erin", "side": "ASK", "qty": "1", "price": "99", "tif": "IOC"},
+    {"op": "new", "ref": "ask-ioc-empty", "user": "alice", "side": "ASK", "qty": "1", "price": "101", "tif": "IOC"}
+  ]
+}

@@ -1,0 +1,224 @@
+{
+ "name": "s36-binance-wallet-estimated-value",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0
+    },
+    {
+     "symbol": "DOGE",
+     "precision": 1
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": false,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol",
+     "level": "2",
+     "trade_allowed": false,
+     "withdraw_allowed": true,
+     "deposit_allowed": false
+    },
+    {
+     "uuid": "dave",
+     "title": "Dave",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "empty",
+     "title": "Empty",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100.456",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "5.999",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "1.5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.123456",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "BTC",
+     "balance": "0.00004",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "3.9",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "0",
+     "version": 0
+    },
+    {
+     "owner": 4,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "98765432109876543.21",
+     "version": 0
+    },
+    {
+     "owner": 4,
+     "wallet_type": "EXCHANGE",
+     "currency": "BTC",
+     "balance": "0.12345678",
+     "version": 0
+    }
+   ]
+  },
+  "marketPrices": {
+   "BTC_USDT": "62211.125",
+   "USDT_USDT": "1.00000005",
+   "ETH_USDT": null,
+   "BTC_EUR": "59100.125",
+   "USDT_EUR": "0.8925",
+   "ETH_EUR": "0",
+   "BTC_TINY": "0.00000000012345"
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "same-asset",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "alice",
+    "quoteAsset": "usdt"
+   }
+  },
+  {
+   "id": "priced-and-zero",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "alice",
+    "quoteAsset": "eur"
+   }
+  },
+  {
+   "id": "none-priced",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "alice",
+    "quoteAsset": "XRP"
+   }
+  },
+  {
+   "id": "wide-balance",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "dave",
+    "quoteAsset": "USDT"
+   }
+  },
+  {
+   "id": "small-bid",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "alice",
+    "quoteAsset": "TiNy"
+   }
+  },
+  {
+   "id": "absent-quote-wallet",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "bob",
+    "quoteAsset": "EUR"
+   }
+  },
+  {
+   "id": "zero-balance",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "carol",
+    "quoteAsset": "USDT"
+   }
+  },
+  {
+   "id": "empty-wallet",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "empty",
+    "quoteAsset": "BTC"
+   }
+  },
+  {
+   "id": "unknown-owner",
+   "action": {
+    "method": "apiEstimatedValue",
+    "user": "zed",
+    "quoteAsset": "USDT"
+   }
+  }
+ ]
+}

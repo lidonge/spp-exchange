@@ -1,0 +1,47 @@
+domain walletvaluation;
+
+Entity ValuationOwner short valuationOwner {
+    String(64) owner;
+}
+
+Entity ValuationWallet short valuationWallet {
+    decimal(20,0) registrationOrder;
+    String(64) owner;
+    String(24) asset;
+    String(16) walletType;
+    decimal(36,16) balance;
+    decimal(3,0) precisionDigits;
+}
+
+Entity ValuationBid short valuationBid {
+    String(64) pair;
+    decimal(36,20) bid;
+}
+
+Contract ValuationRequest short valuationRequest {
+    String(64) owner;
+    String(24) quote;
+}
+
+Role ValuationTotal short valuationTotal {
+    decimal(76,40) estimatedValue;
+    decimal(1,0) ownerCount;
+}
+
+Role UnpricedAsset short unpricedAsset, unpricedAssets {
+    String(24) asset;
+}
+
+Enum ValuationError { UNKNOWN_OWNER: "WalletOwnerNotFound" }
+
+atomic query sumWalletValuation(ValuationRequest, ValuationTotal);
+atomic query findUnpricedAssets(ValuationRequest, UnpricedAsset[]);
+atomic check checkValuationOwner(ValuationTotal) {
+    require(valuationTotal.ownerCount == 1, ValuationError.UNKNOWN_OWNER);
+}
+
+readonly Scenario estimateWalletValue(ValuationRequest, ValuationTotal, UnpricedAsset[]) {
+    sumWalletValuation(valuationRequest, valuationTotal);
+    checkValuationOwner(valuationTotal);
+    findUnpricedAssets(valuationRequest, unpricedAssets);
+}

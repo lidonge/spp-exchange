@@ -1,0 +1,67 @@
+domain walletlegacyhistory;
+
+Entity LedgerWallet short ledgerWallet {
+    decimal(20,0) walletNumber;
+    String(64) holder;
+    String(24) currency;
+    String(16) walletType;
+}
+
+Entity LedgerTransfer short ledgerTransfer {
+    decimal(20,0) transferNumber;
+    decimal(20,0) sourceWallet;
+    decimal(20,0) destinationWallet;
+    decimal(36,16) amount;
+    String(255) description;
+    String(128) reference;
+    decimal(20,0) postedAt;
+    String(32) category;
+}
+
+Contract LegacyHistoryFilter short legacyHistoryFilter {
+    String(64) holder;
+    String(24) currency;
+    String(32) category;
+    decimal(20,0) fromTime;
+    decimal(20,0) throughTime;
+    decimal(10,0) limit;
+    decimal(10,0) offset;
+    boolean ascending;
+}
+
+Role LegacyDeposit short legacyDeposit, legacyDeposits {
+    decimal(20,0) transferNumber;
+    String(24) currency;
+    String(16) walletType;
+    decimal(36,16) amount;
+    String(255) description;
+    String(128) reference;
+    decimal(20,0) postedAt;
+    String(32) category;
+}
+
+Role LegacyTransfer short legacyTransfer, legacyTransfers {
+    decimal(20,0) transferNumber;
+    String(16) sourceType;
+    String(16) destinationType;
+    String(64) sender;
+    String(64) receiver;
+    String(24) currency;
+    decimal(36,16) amount;
+    String(255) description;
+    String(128) reference;
+    decimal(20,0) postedAt;
+    String(32) category;
+    boolean withdrawal;
+}
+
+atomic query findLegacyDeposits(LegacyHistoryFilter, LegacyDeposit[]);
+atomic query findLegacyTransfers(LegacyHistoryFilter, LegacyTransfer[]);
+
+readonly Scenario readLegacyDeposits(LegacyHistoryFilter, LegacyDeposit[]) {
+    findLegacyDeposits(legacyHistoryFilter, legacyDeposits);
+}
+
+readonly Scenario readLegacyTransactions(LegacyHistoryFilter, LegacyTransfer[]) {
+    findLegacyTransfers(legacyHistoryFilter, legacyTransfers);
+}

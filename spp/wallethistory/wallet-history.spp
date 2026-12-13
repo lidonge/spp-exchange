@@ -1,0 +1,317 @@
+domain wallethistory;
+const int DEFAULT_HISTORY_LIMIT = 10;
+Entity HistoryAsset short historyAsset {
+    String(8) code;
+    decimal(2,0) scale;
+    decimal(4,0) displayOrder;
+}
+Entity StatWallet short statWallet {
+    String(36) walletKey;
+    String(24) holder;
+    String(255) title;
+    String(16) walletType;
+    String(8) currency;
+    decimal(30,10) balance;
+    decimal(1,0) excluded;
+}
+Entity UserTransaction short userTransaction {
+    String(36) entryNumber;
+    String(24) holder;
+    String(255) ownerName;
+    String(8) currency;
+    decimal(30,10) balance;
+    decimal(30,10) balanceChange;
+    String(24) category;
+    String(255) description;
+    decimal(20,0) postedAt;
+}
+Entity PaymentEntry short paymentEntry {
+    String(36) reference;
+    String(24) owner;
+    String(255) ownerName;
+    String(100) transactionRef;
+    String(100) address;
+    decimal(30,10) fee;
+    String(10) direction;
+    String(8) currency;
+    decimal(30,10) amount;
+    String(20) status;
+    decimal(20,0) createdAt;
+}
+Contract StatFilter short statFilter {
+    String(24) holder;
+    String(16) walletType;
+    String(8) currency;
+    boolean excludeSystem;
+    decimal(9,0) limit;
+    decimal(9,0) offset;
+}
+Enum StatError { CURRENCY_REQUIRED: "CURRENCY_REQUIRED" }
+Role StatCount short statCount {
+    decimal(9,0) total;
+}
+Role StatWalletRow short statWalletRow, statWalletRows {
+    String(24) holder;
+    String(255) title;
+    String(16) walletType;
+    String(8) currency;
+    decimal(30,10) balance;
+}
+Role StatGroupRow short statGroupRow, statGroupRows {
+    String(24) holder;
+    String(255) title;
+    String(8) currency;
+    decimal(30,10) free;
+    decimal(30,10) locked;
+    decimal(30,10) pendingWithdraw;
+}
+Role StatTotalRow short statTotalRow, statTotalRows {
+    String(8) currency;
+    decimal(30,10) balance;
+}
+Contract HistoryFilter short filter {
+    String(24) user;
+    String(8) currency;
+    String(24) category;
+    String(20) status;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    boolean ascending;
+    decimal(9,0) limit;
+    decimal(9,0) offset;
+}
+Role HistoryRow short historyRow, historyRows {
+    String(36) entryNumber;
+    String(24) holder;
+    String(255) ownerName;
+    String(8) currency;
+    decimal(30,10) balance;
+    decimal(30,10) balanceChange;
+    String(24) category;
+    String(255) description;
+    decimal(20,0) postedAt;
+    decimal(2,0) scale;
+}
+Role HistoryCount short historyCount {
+    decimal(20,0) total;
+}
+Role SummaryRow short summaryRow, summaryRows {
+    String(8) currency;
+    decimal(30,10) amount;
+}
+atomic query userTransactionRows(HistoryFilter, HistoryRow[]);
+atomic query userTransactionCount(HistoryFilter, HistoryCount);
+Contract AdminFilter short adminFilter {
+    String(24) holder;
+    String(8) currency;
+    String(100) address;
+    String(100) transactionRef;
+    String(36) reference;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    boolean ascending;
+    decimal(9,0) limit;
+    decimal(9,0) offset;
+}
+// Status list of the admin searches: an empty list means no status restriction.
+Role StatusItem short statusItem, statusItems {
+    String(20) code;
+}
+Role AdminPaymentRow short adminPaymentRow, adminPaymentRows {
+    String(36) reference;
+    String(24) owner;
+    String(255) ownerName;
+    String(8) currency;
+    decimal(30,10) amount;
+    String(20) status;
+    decimal(20,0) createdAt;
+    String(100) transactionRef;
+    String(100) address;
+    decimal(30,10) fee;
+}
+Role PaymentRow short paymentRow, paymentRows {
+    String(36) reference;
+    String(24) owner;
+    String(8) currency;
+    decimal(30,10) amount;
+    String(20) status;
+    decimal(20,0) createdAt;
+}
+atomic query adminDepositRows(AdminFilter, StatusItem[], AdminPaymentRow[]);
+atomic query adminWithdrawRows(AdminFilter, StatusItem[], AdminPaymentRow[]);
+Entity SwapEntry short swapEntry, swapEntries {
+    String(100) reserveNumber;
+    String(24) sender;
+    String(255) senderName;
+    String(8) sourceSymbol;
+    String(8) destSymbol;
+    decimal(30,10) sourceAmount;
+    decimal(30,10) reservedDestAmount;
+    decimal(20,0) reservedAt;
+    decimal(20,0) expiresAt;
+    String(25) status;
+    decimal(30,10) rate;
+}
+Entity TradeEntry short tradeEntry {
+    String(36) transferNumber;
+    String(8) currency;
+    String(24) sourceOwner;
+    String(255) sourceOwnerName;
+    String(24) destOwner;
+    String(255) destOwnerName;
+    decimal(30,10) amount;
+    String(255) description;
+    String(100) ref;
+    decimal(20,0) postedAt;
+    String(36) category;
+}
+Contract SwapFilter short swapFilter {
+    String(24) holder;
+    String(8) sourceSymbol;
+    String(8) destSymbol;
+    String(25) status;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    boolean ascending;
+    decimal(9,0) limit;
+    decimal(9,0) offset;
+}
+Contract TradeFilter short tradeFilter {
+    String(8) currency;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    boolean ascending;
+    decimal(9,0) limit;
+    decimal(9,0) offset;
+}
+Role AdminTradeRow short adminTradeRow, adminTradeRows {
+    String(36) transferNumber;
+    String(8) currency;
+    String(24) sourceOwner;
+    String(255) sourceOwnerName;
+    String(24) destOwner;
+    String(255) destOwnerName;
+    decimal(30,10) amount;
+    String(255) description;
+    String(100) ref;
+    decimal(20,0) postedAt;
+}
+atomic query adminSwapRows(SwapFilter, SwapEntry[]);
+atomic query tradeHistoryRows(TradeFilter, AdminTradeRow[]);
+atomic query depositHistoryRows(HistoryFilter, PaymentRow[]);
+atomic query depositHistoryCount(HistoryFilter, HistoryCount);
+atomic query withdrawHistoryRows(HistoryFilter, PaymentRow[]);
+atomic query withdrawHistoryCount(HistoryFilter, HistoryCount);
+atomic query currencyTotal(StatFilter, StatCount);
+// Source quirk: the wallet listing without a currency fails when more than one currency exists (the first-currency lookup returns several rows).
+atomic check checkWalletCurrency(StatFilter, StatCount) {
+    require(statFilter.currency != null || statCount.total <= 1, StatError.CURRENCY_REQUIRED);
+}
+atomic query walletDataRows(StatFilter, StatWalletRow[]);
+atomic query walletGroupRows(StatFilter, StatGroupRow[]);
+atomic query systemTotalRows(StatFilter, StatTotalRow[]);
+atomic query userTotalRows(StatFilter, StatTotalRow[]);
+atomic query tradeSummaryRows(HistoryFilter, SummaryRow[]);
+atomic query depositSummaryRows(HistoryFilter, SummaryRow[]);
+atomic query withdrawSummaryRows(HistoryFilter, SummaryRow[]);
+atomic calculate applyHistoryDefaults(HistoryFilter) {
+    if (filter.limit == null) {
+        filter.limit = DEFAULT_HISTORY_LIMIT;
+    }
+    if (filter.offset == null) {
+        filter.offset = 0;
+    }
+}
+// Source PrecisionServiceImpl.calculatePrecision: a balance below the currency scale keeps digits up to its second non-zero digit.
+const int BALANCE_SCALE = 10;
+Role Magnitude short magnitude { decimal(30,10) value; decimal(30,10) lead; }
+take HistoryRow as Magnitude { value = balance < 0 ? 0 - balance : balance; lead = 0; }
+atomic calculate leadingDigit(Magnitude) {
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(1) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(2) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(3) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(4) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(5) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(6) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(7) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(8) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(9) : magnitude.lead;
+    magnitude.lead = magnitude.lead == 0 ? magnitude.value.roundDown(BALANCE_SCALE) : magnitude.lead;
+}
+// Source PrecisionServiceImpl.calculatePrecision: a balance below the currency scale keeps digits up to its second non-zero digit.
+atomic calculate truncateDust(HistoryRow) {
+    Magnitude whole = historyRow;
+    leadingDigit(whole);
+    decimal head = whole.lead;
+    whole.value = (whole.value - head).roundDown(BALANCE_SCALE);
+    whole.lead = 0;
+    leadingDigit(whole);
+    decimal kept = head + whole.lead;
+    historyRow.balance = (historyRow.balance < 0 ? 0 - kept : kept).roundDown(BALANCE_SCALE);
+}
+atomic calculate truncateHistoryBalances(HistoryRow[]) {
+    for (HistoryRow row : historyRows) {
+        if (row.scale != null) {
+            decimal cut = row.balance.roundDown(row.scale);
+            if (row.scale == 0 || cut != 0) { row.balance = cut; }
+            if (row.scale != 0 && cut == 0) { truncateDust(row); }
+        }
+    }
+}
+readonly Scenario readUserTransactions(HistoryFilter, HistoryRow[]) {
+    applyHistoryDefaults(filter);
+    userTransactionRows(filter, historyRows);
+    truncateHistoryBalances(historyRows);
+}
+readonly Scenario readUserTransactionCount(HistoryFilter, HistoryCount) {
+    userTransactionCount(filter, historyCount);
+}
+readonly Scenario readTradeSummary(HistoryFilter, SummaryRow[]) {
+    tradeSummaryRows(filter, summaryRows);
+}
+readonly Scenario readDepositSummary(HistoryFilter, SummaryRow[]) {
+    depositSummaryRows(filter, summaryRows);
+}
+readonly Scenario readWithdrawSummary(HistoryFilter, SummaryRow[]) {
+    withdrawSummaryRows(filter, summaryRows);
+}
+readonly Scenario readDepositHistory(HistoryFilter, PaymentRow[]) {
+    applyHistoryDefaults(filter);
+    depositHistoryRows(filter, paymentRows);
+}
+readonly Scenario readDepositCount(HistoryFilter, HistoryCount) {
+    depositHistoryCount(filter, historyCount);
+}
+readonly Scenario readWithdrawHistory(HistoryFilter, PaymentRow[]) {
+    applyHistoryDefaults(filter);
+    withdrawHistoryRows(filter, paymentRows);
+}
+readonly Scenario readWithdrawCount(HistoryFilter, HistoryCount) {
+    withdrawHistoryCount(filter, historyCount);
+}
+readonly Scenario readWalletData(StatFilter, StatCount, StatWalletRow[]) {
+    currencyTotal(statFilter, statCount);
+    checkWalletCurrency(statFilter, statCount);
+    walletDataRows(statFilter, statWalletRows);
+}
+readonly Scenario readWalletGroups(StatFilter, StatGroupRow[]) {
+    walletGroupRows(statFilter, statGroupRows);
+}
+readonly Scenario readSystemTotal(StatFilter, StatTotalRow[]) {
+    systemTotalRows(statFilter, statTotalRows);
+}
+readonly Scenario readUserTotal(StatFilter, StatTotalRow[]) {
+    userTotalRows(statFilter, statTotalRows);
+}
+readonly Scenario readAdminDeposits(AdminFilter, StatusItem[], AdminPaymentRow[]) {
+    adminDepositRows(adminFilter, statusItems, adminPaymentRows);
+}
+readonly Scenario readAdminWithdraws(AdminFilter, StatusItem[], AdminPaymentRow[]) {
+    adminWithdrawRows(adminFilter, statusItems, adminPaymentRows);
+}
+readonly Scenario readAdminSwaps(SwapFilter, SwapEntry[]) {
+    adminSwapRows(swapFilter, swapEntries);
+}
+readonly Scenario readAdminTrades(TradeFilter, AdminTradeRow[]) {
+    tradeHistoryRows(tradeFilter, adminTradeRows);
+}

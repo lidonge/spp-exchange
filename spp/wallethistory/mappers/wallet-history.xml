@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="wallethistory">
+  <!-- User transaction history: optional filters, start exclusive and end inclusive, page and order from the request. -->
+  <select id="userTransactionRows" resultType="result">
+    select t.entryNumber, t.holder, t.ownerName, t.currency, t.balance, t.balanceChange, t.category, t.description, t.postedAt, a.scale
+    from USER_TRANSACTIONS t left join HISTORY_ASSETS a on a.code = t.currency
+    <where>
+      <if test="filter.user != null">and t.holder = #{filter.user}</if>
+      <if test="filter.currency != null">and t.currency = #{filter.currency}</if>
+      <if test="filter.category != null">and t.category = #{filter.category}</if>
+      <if test="filter.startTime != null">and t.postedAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and t.postedAt &lt;= #{filter.endTime}</if>
+    </where>
+    order by t.postedAt <if test="!filter.ascending">desc</if>
+    limit #{filter.limit} offset #{filter.offset}
+  </select>
+  <select id="userTransactionCount" resultType="result">
+    select count(*) as total from USER_TRANSACTIONS t
+    <where>
+      <if test="filter.user != null">and t.holder = #{filter.user}</if>
+      <if test="filter.currency != null">and t.currency = #{filter.currency}</if>
+      <if test="filter.category != null">and t.category = #{filter.category}</if>
+      <if test="filter.startTime != null">and t.postedAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and t.postedAt &lt;= #{filter.endTime}</if>
+    </where>
+  </select>
+  <!-- Deposit history lists only DONE and INVALID deposits; withdraw history leaves out REQUESTED and may filter by status. -->
+  <select id="depositHistoryRows" resultType="result">
+    select d.reference, d.owner, d.currency, d.amount, d.status, d.createdAt from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'DEPOSIT' and d.owner = #{filter.user}
+      and d.status in ('DONE', 'INVALID')
+      <if test="filter.currency != null">and d.currency = #{filter.currency}</if>
+      <if test="filter.startTime != null">and d.createdAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and d.createdAt &lt;= #{filter.endTime}</if>
+    </where>
+    order by d.createdAt <if test="!filter.ascending">desc</if>
+    limit #{filter.limit} offset #{filter.offset}
+  </select>
+  <select id="depositHistoryCount" resultType="result">
+    select count(*) as total from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'DEPOSIT' and d.owner = #{filter.user}
+      and d.status in ('DONE', 'INVALID')
+      <if test="filter.currency != null">and d.currency = #{filter.currency}</if>
+      <if test="filter.startTime != null">and d.createdAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and d.createdAt &lt;= #{filter.endTime}</if>
+    </where>
+  </select>
+  <select id="withdrawHistoryRows" resultType="result">
+    select d.reference, d.owner, d.currency, d.amount, d.status, d.createdAt from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'WITHDRAW' and d.owner = #{filter.user}
+      and d.status != 'REQUESTED'
+      <if test="filter.status != null">and d.status = #{filter.status}</if>
+      <if test="filter.currency != null">and d.currency = #{filter.currency}</if>
+      <if test="filter.startTime != null">and d.createdAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and d.createdAt &lt;= #{filter.endTime}</if>
+    </where>
+    order by d.createdAt <if test="!filter.ascending">desc</if>
+    limit #{filter.limit} offset #{filter.offset}
+  </select>
+  <select id="withdrawHistoryCount" resultType="result">
+    select count(*) as total from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'WITHDRAW' and d.owner = #{filter.user}
+      and d.status != 'REQUESTED'
+      <if test="filter.status != null">and d.status = #{filter.status}</if>
+      <if test="filter.currency != null">and d.currency = #{filter.currency}</if>
+      <if test="filter.startTime != null">and d.createdAt &gt; #{filter.startTime}</if>
+      <if test="filter.endTime != null">and d.createdAt &lt;= #{filter.endTime}</if>
+    </where>
+  </select>
+  <!-- Source quirk: the wallet listing resolves the currency filter through the first-currency lookup, so a missing currency means the first
+       currency by display order and an unknown currency means no currency filter. -->
+  <sql id="pickedCurrency">(select a.code from HISTORY_ASSETS a <where><if test="statFilter.currency != null">a.code = #{statFilter.currency}</if></where> order by a.displayOrder limit 1)</sql>
+  <select id="currencyTotal" resultType="result">select count(*) as total from HISTORY_ASSETS</select>
+  <select id="walletDataRows" resultType="result">
+    select w.holder, w.title, w.walletType, w.currency, w.balance from STAT_WALLETS w
+    <where>
+      (<include refid="pickedCurrency"/> is null or w.currency = <include refid="pickedCurrency"/>)
+      <if test="statFilter.holder != null">and w.holder = #{statFilter.holder}</if>
+      <if test="statFilter.walletType != null">and w.walletType = #{statFilter.walletType}</if>
+      <if test="statFilter.excludeSystem">and w.holder != '1'</if>
+    </where>
+    limit #{statFilter.limit} offset #{statFilter.offset}
+  </select>
+  <!-- Per owner and currency: MAIN is free, EXCHANGE is locked, CASHOUT is pending withdraw; paging is over owners. -->
+  <select id="walletGroupRows" resultType="result">
+    select w.holder, w.title, w.currency,
+      sum(case when w.walletType = 'MAIN' then w.balance else 0 end) as free,
+      sum(case when w.walletType = 'EXCHANGE' then w.balance else 0 end) as locked,
+      sum(case when w.walletType = 'CASHOUT' then w.balance else 0 end) as pendingWithdraw
+    from STAT_WALLETS w
+    where w.holder in (select o.holder from (select s.holder, s.title from STAT_WALLETS s
+        <where>
+          <if test="statFilter.currency != null">s.currency = #{statFilter.currency}</if>
+          <if test="statFilter.holder != null">and s.holder = #{statFilter.holder}</if>
+          <if test="statFilter.excludeSystem">and s.holder != '1'</if>
+        </where>
+        group by s.holder, s.title limit #{statFilter.limit} offset #{statFilter.offset}) o)
+      <if test="statFilter.currency != null">and w.currency = #{statFilter.currency}</if>
+    group by w.holder, w.title, w.currency
+  </select>
+  <select id="systemTotalRows" resultType="result">
+    select w.currency, sum(w.balance) as balance from STAT_WALLETS w
+    where w.holder = '1' and w.walletType in ('MAIN', 'EXCHANGE')
+    group by w.currency
+  </select>
+  <!-- Every currency by display order, zero when no user wallet holds it; excluded wallets and the system owner are left out. -->
+  <select id="userTotalRows" resultType="result">
+    select a.code as currency, coalesce(sum(w.balance), 0) as balance
+    from HISTORY_ASSETS a
+    left join STAT_WALLETS w on w.currency = a.code and w.walletType in ('MAIN', 'EXCHANGE', 'CASHOUT') and w.holder != '1' and w.excluded = 0
+    group by a.code, a.displayOrder
+    order by a.displayOrder
+  </select>
+  <!-- Admin searches: every filter optional, no status restriction unless asked, start exclusive and end inclusive. -->
+  <select id="adminDepositRows" resultType="result">
+    select d.reference, d.owner, d.ownerName, d.currency, d.amount, d.status, d.createdAt, d.transactionRef, d.address, d.fee from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'DEPOSIT'
+      <if test="adminFilter.holder != null">and d.owner = #{adminFilter.holder}</if>
+      <if test="adminFilter.currency != null">and d.currency = #{adminFilter.currency}</if>
+      <if test="adminFilter.address != null">and d.address = #{adminFilter.address}</if>
+      <if test="adminFilter.transactionRef != null">and d.transactionRef = #{adminFilter.transactionRef}</if>
+      <if test="statusItems != null and !statusItems.isEmpty()">and d.status in <foreach collection="statusItems" item="s" open="(" separator="," close=")">#{s.code}</foreach></if>
+      <if test="adminFilter.startTime != null">and d.createdAt &gt; #{adminFilter.startTime}</if>
+      <if test="adminFilter.endTime != null">and d.createdAt &lt;= #{adminFilter.endTime}</if>
+    </where>
+    order by d.createdAt <if test="!adminFilter.ascending">desc</if>
+    limit #{adminFilter.limit} offset #{adminFilter.offset}
+  </select>
+  <select id="adminWithdrawRows" resultType="result">
+    select d.reference, d.owner, d.ownerName, d.currency, d.amount, d.status, d.createdAt, d.transactionRef, d.address, d.fee from PAYMENT_ENTRIES d
+    <where>
+      d.direction = 'WITHDRAW'
+      <if test="adminFilter.holder != null">and d.owner = #{adminFilter.holder}</if>
+      <if test="adminFilter.currency != null">and d.currency = #{adminFilter.currency}</if>
+      <if test="adminFilter.address != null">and d.address = #{adminFilter.address}</if>
+      <if test="adminFilter.transactionRef != null">and d.transactionRef = #{adminFilter.transactionRef}</if>
+      <if test="adminFilter.reference != null">and d.reference = #{adminFilter.reference}</if>
+      <if test="statusItems != null and !statusItems.isEmpty()">and d.status in <foreach collection="statusItems" item="s" open="(" separator="," close=")">#{s.code}</foreach></if>
+      <if test="adminFilter.startTime != null">and d.createdAt &gt; #{adminFilter.startTime}</if>
+      <if test="adminFilter.endTime != null">and d.createdAt &lt;= #{adminFilter.endTime}</if>
+    </where>
+    order by d.createdAt <if test="!adminFilter.ascending">desc</if>
+    limit #{adminFilter.limit} offset #{adminFilter.offset}
+  </select>
+  <!-- Admin swap history: reservations of one sender, symbols and status optional; sender name is the second title part. -->
+  <select id="adminSwapRows" resultType="result">
+    select r.reserveNumber, r.sourceSymbol, r.destSymbol, r.sender, r.senderName, r.sourceAmount, r.reservedDestAmount, r.reservedAt, r.expiresAt, r.status, r.rate
+    from SWAP_ENTRIES r
+    <where>
+      <if test="swapFilter.holder != null">and r.sender = #{swapFilter.holder}</if>
+      <if test="swapFilter.sourceSymbol != null">and r.sourceSymbol = #{swapFilter.sourceSymbol}</if>
+      <if test="swapFilter.destSymbol != null">and r.destSymbol = #{swapFilter.destSymbol}</if>
+      <if test="swapFilter.startTime != null">and r.reservedAt &gt; #{swapFilter.startTime}</if>
+      <if test="swapFilter.endTime != null">and r.reservedAt &lt;= #{swapFilter.endTime}</if>
+      <if test="swapFilter.status != null">and r.status = #{swapFilter.status}</if>
+    </where>
+    order by r.reservedAt <if test="!swapFilter.ascending">desc</if>
+    limit #{swapFilter.limit} offset #{swapFilter.offset}
+  </select>
+  <!-- Admin trade history: TRADE transfers only, currency is the source wallet currency. -->
+  <select id="tradeHistoryRows" resultType="result">
+    select distinct t.transferNumber, t.currency, t.sourceOwner, t.sourceOwnerName, t.destOwner, t.destOwnerName, t.amount, t.description, t.ref, t.postedAt
+    from TRADE_ENTRIES t
+    where t.category = 'TRADE'
+      <if test="tradeFilter.startTime != null">and t.postedAt &gt; #{tradeFilter.startTime}</if>
+      <if test="tradeFilter.endTime != null">and t.postedAt &lt;= #{tradeFilter.endTime}</if>
+      <if test="tradeFilter.currency != null">and t.currency = #{tradeFilter.currency}</if>
+    order by t.postedAt <if test="!tradeFilter.ascending">desc</if>
+    limit #{tradeFilter.limit} offset #{tradeFilter.offset}
+  </select>
+  <!-- Traded volume per currency: absolute balance changes of TRADE rows, largest first. -->
+  <select id="tradeSummaryRows" resultType="result">
+    select t.currency, sum(abs(t.balanceChange)) as amount
+    from USER_TRANSACTIONS t
+    where t.category = 'TRADE' and t.holder = #{filter.user}
+      <if test="filter.startTime != null">and t.postedAt &gt;= #{filter.startTime}</if>
+      <if test="filter.endTime != null">and t.postedAt &lt;= #{filter.endTime}</if>
+    group by t.holder, t.currency
+    order by amount desc
+    <if test="filter.limit != null">limit #{filter.limit}</if>
+  </select>
+  <select id="depositSummaryRows" resultType="result">
+    select d.currency, sum(d.amount) as amount
+    from PAYMENT_ENTRIES d
+    where d.direction = 'DEPOSIT' and d.owner = #{filter.user}
+      <if test="filter.startTime != null">and d.createdAt &gt;= #{filter.startTime}</if>
+      <if test="filter.endTime != null">and d.createdAt &lt;= #{filter.endTime}</if>
+    group by d.owner, d.currency
+    order by amount desc
+    <if test="filter.limit != null">limit #{filter.limit}</if>
+  </select>
+  <!-- Withdraw summary leaves out REQUESTED withdraws. -->
+  <select id="withdrawSummaryRows" resultType="result">
+    select w.currency, sum(w.amount) as amount
+    from PAYMENT_ENTRIES w
+    where w.direction = 'WITHDRAW' and w.owner = #{filter.user} and w.status != 'REQUESTED'
+      <if test="filter.startTime != null">and w.createdAt &gt;= #{filter.startTime}</if>
+      <if test="filter.endTime != null">and w.createdAt &lt;= #{filter.endTime}</if>
+    group by w.owner, w.currency
+    order by amount desc
+    <if test="filter.limit != null">limit #{filter.limit}</if>
+  </select>
+</mapper>

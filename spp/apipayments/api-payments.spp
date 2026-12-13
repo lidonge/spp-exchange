@@ -1,0 +1,49 @@
+domain apipayments;
+
+Entity PaymentHistoryRecord short paymentHistoryRecord, paymentHistoryRecords {
+    String(64) paymentReference;
+    String(64) holder;
+    String(255) ownerName;
+    String(16) paymentKind;
+    String(24) currency;
+    decimal(46,20) amount;
+    decimal(46,20) appliedFee;
+    decimal(46,20) destAmount;
+    String(24) destSymbol;
+    String(255) address;
+    String(64) network;
+    String(1024) note;
+    String(255) transactionReference;
+    String(1024) statusReason;
+    String(40) status;
+    String(64) applicator;
+    String(24) paymentType;
+    String(1024) attachment;
+    decimal(20,0) createdAt;
+    decimal(20,0) updatedAt;
+    String(32) transferMethod;
+    decimal(9,0) otpRequired;
+}
+
+Contract PaymentHistoryFilter short paymentHistoryFilter {
+    String(16) paymentKind;
+    String(64) holder;
+    String(24) currency;
+    String(64) reference;
+    String(255) address;
+    String(255) transactionReference;
+    boolean adminSearch;
+    boolean ascending;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    decimal(10,0) limit;
+    decimal(10,0) offset;
+}
+
+Role PaymentStatus short paymentStatus, paymentStatuses { String(40) code; }
+
+atomic query findApiPayments(PaymentHistoryFilter, PaymentStatus[], PaymentHistoryRecord[]);
+
+readonly Scenario readApiPayments(PaymentHistoryFilter, PaymentStatus[], PaymentHistoryRecord[]) {
+    findApiPayments(paymentHistoryFilter, paymentStatuses, paymentHistoryRecords);
+}

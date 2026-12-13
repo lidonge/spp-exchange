@@ -1,0 +1,37 @@
+{"scenario":"s10-gateway-rejections","description":"Gateway-level rejections: precision (price and quantity not a multiple of the pair fraction, checked after min/max/balance), min and max order value, order type not allowed, insufficient balance, plus accepted boundary values (smallest tick, exact balance). Rejected orders leave no trace in accountant or engine.","settle":"auto","opexCommit":"c246a3cf6d1662a2e6048fc7a247add3a91c767e"}
+{"step":0,"cmd":"initial state"}
+{"ev":"balance","changed":{"alice|BTC":{"main":"10","frozen":"0"},"alice|USDT":{"main":"1000","frozen":"0"},"bob|USDT":{"main":"50","frozen":"0"}}}
+{"step":1,"cmd":"new p1 alice BTC_USDT ASK LIMIT/GTC price=100.005 qty=1"}
+{"ev":"gateway","ref":"p1","result":"rejected","reason":"ArithmeticException(price/quantity not a multiple of fraction)"}
+{"step":2,"cmd":"new p2 alice BTC_USDT ASK LIMIT/GTC price=100 qty=0.0005"}
+{"ev":"gateway","ref":"p2","result":"rejected","reason":"ArithmeticException(price/quantity not a multiple of fraction)"}
+{"step":3,"cmd":"new p3 alice BTC_USDT ASK LIMIT/GTC price=100.01 qty=0.001"}
+{"ev":"gateway","ref":"p3","result":"accepted","priceTicks":10001,"qtyTicks":1}
+{"ev":"fa.create","n":1,"category":"ORDER_CREATE","symbol":"BTC","amount":"0.001","from":"alice/MAIN","to":"alice/EXCHANGE","parent":null,"pointer":"p3"}
+{"ev":"engine.create","ouid":"p3","eid":1,"side":"ASK","priceTicks":10001,"qtyTicks":1}
+{"ev":"acct.order","ouid":"p3","status":"NEW","executedQty":"0"}
+{"ev":"order","changed":{"p3":{"status":"NEW","acctRowStatus":"REQUESTED","filled":"0","frozenLeft":"0.001"}}}
+{"ev":"balance","changed":{"alice|BTC":{"main":"9.999","frozen":"0.001"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[],"asks":[{"price":"100.01","orders":["p3:0.001"]}]}}}
+{"step":4,"cmd":"new m1 alice BTC_USDT ASK LIMIT/GTC price=0.5 qty=0.01"}
+{"ev":"gateway","ref":"m1","result":"rejected","reason":"InvalidQuantity(min/max order value)"}
+{"step":5,"cmd":"new m2 alice BTC_USDT ASK LIMIT/GTC price=100000 qty=2"}
+{"ev":"gateway","ref":"m2","result":"rejected","reason":"InvalidQuantity(min/max order value)"}
+{"step":6,"cmd":"new t1 alice BTC_USDT ASK MARKET/IOC price=null qty=1"}
+{"ev":"gateway","ref":"t1","result":"rejected","reason":"InvalidOrderType"}
+{"step":7,"cmd":"new f1 bob BTC_USDT BID LIMIT/GTC price=100 qty=1"}
+{"ev":"gateway","ref":"f1","result":"rejected","reason":"SubmitOrderForbiddenByAccountant(balance<amount)"}
+{"step":8,"cmd":"new f2 bob BTC_USDT BID LIMIT/GTC price=25 qty=2"}
+{"ev":"gateway","ref":"f2","result":"accepted","priceTicks":2500,"qtyTicks":2000}
+{"ev":"fa.create","n":2,"category":"ORDER_CREATE","symbol":"USDT","amount":"50","from":"bob/MAIN","to":"bob/EXCHANGE","parent":null,"pointer":"f2"}
+{"ev":"engine.create","ouid":"f2","eid":2,"side":"BID","priceTicks":2500,"qtyTicks":2000}
+{"ev":"acct.order","ouid":"f2","status":"NEW","executedQty":"0"}
+{"ev":"order","changed":{"f2":{"status":"NEW","acctRowStatus":"REQUESTED","filled":"0","frozenLeft":"50"}}}
+{"ev":"balance","changed":{"bob|USDT":{"main":"0","frozen":"50"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[{"price":"25","orders":["f2:2"]}],"asks":[{"price":"100.01","orders":["p3:0.001"]}]}}}
+{"step":"end","cmd":"final"}
+{"ev":"final.orders","orders":{"p3":"NEW REQUESTED 0 0.001","f2":"NEW REQUESTED 0 50"}}
+{"ev":"final.balances","main|frozen":{"alice|BTC":"9.999 / 0.001","alice|USDT":"1000 / 0","bob|USDT":"0 / 50"}}
+{"ev":"final.book","book":{"BTC_USDT":{"bids":[{"price":"25","orders":["f2:2"]}],"asks":[{"price":"100.01","orders":["p3:0.001"]}]}}}
+{"conservation":"BTC","result":"ok","total":"10","expected":"10"}
+{"conservation":"USDT","result":"ok","total":"1050","expected":"1050"}

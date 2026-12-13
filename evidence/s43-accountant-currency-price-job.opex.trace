@@ -1,0 +1,7 @@
+{"opexCommit":"c246a3cf6d1662a2e6048fc7a247add3a91c767e"}
+{"id":"same-quote","result":"DONE","reply":{"quotes":["USDT"],"updates":[["BTC","USDT","123.456789123456789123"],["ETH","USDT","0"],["USDT","USDT","0"]]}}
+{"id":"distinct-quotes","result":"DONE","reply":{"quotes":["USDT","EUR"],"updates":[["BTC","USDT","123.456789123456789123"],["ETH","USDT","0"],["USDT","USDT","0"],["BTC","EUR","100"],["USDT","EUR","-0.01"]]}}
+{"id":"one-empty","result":"DONE","reply":{"quotes":["USDT","USD"],"updates":[["BTC","USDT","123.456789123456789123"],["ETH","USDT","0"],["USDT","USDT","0"]]}}
+{"id":"empty-first","result":"DONE","reply":{"quotes":["USD","EUR"],"updates":[["BTC","EUR","100"],["USDT","EUR","-0.01"]]}}
+{"id":"first-source-fails","result":"SOURCE_UNAVAILABLE","reply":{"quotes":["USDT"],"updates":[]}}
+{"id":"second-source-fails","result":"SOURCE_UNAVAILABLE","reply":{"quotes":["USDT","EUR"],"updates":[["BTC","USDT","123.456789123456789123"],["ETH","USDT","0"],["USDT","USDT","0"]]}}

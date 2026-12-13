@@ -1,0 +1,27 @@
+domain apiswapcount;
+
+Entity SwapReservation short swapReservation {
+    String(64) reference;
+    String(64) holder;
+    String(24) sourceAsset;
+    String(24) destinationAsset;
+    decimal(20,0) reservedAt;
+    String(24) status;
+}
+
+Contract SwapCountFilter short swapCountFilter {
+    String(64) holder;
+    String(24) sourceAsset;
+    String(24) destinationAsset;
+    decimal(20,0) startTime;
+    decimal(20,0) endTime;
+    String(24) status;
+}
+
+Role SwapCount short swapCount { decimal(20,0) total; }
+
+atomic query countSwapReservations(SwapCountFilter, SwapCount);
+
+readonly Scenario readUserSwapCount(SwapCountFilter, SwapCount) {
+    countSwapReservations(swapCountFilter, swapCount);
+}

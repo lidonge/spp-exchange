@@ -1,0 +1,14 @@
+s01-maker-taker-one-level
+s02-sweep-levels
+s03-partial-fill-then-rest
+s05-cancel-resting
+s06-buyer-as-maker
+s10-gateway-rejections
+s12-fifo-same-price
+cancel-improved-bid-remainder
+s1-terminal-release-after-improved-partial-gtc
+s04-ioc-remainder-cancel
+s2-limit-ioc-multilevel-sweep
+s2-limit-ioc-both-sides-full-and-empty
+s2-admission-precedence
+s2-fok-rejection

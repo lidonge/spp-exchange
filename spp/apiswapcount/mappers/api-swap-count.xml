@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="apiswapcount">
+  <select id="countSwapReservations" resultType="result">
+    select count(*) as total from API_SWAP_RESERVATIONS where holder = #{swapCountFilter.holder}
+    <if test="swapCountFilter.sourceAsset != null">and sourceAsset = #{swapCountFilter.sourceAsset}</if>
+    <if test="swapCountFilter.destinationAsset != null">and destinationAsset = #{swapCountFilter.destinationAsset}</if>
+    <if test="swapCountFilter.startTime != null">and reservedAt &gt; #{swapCountFilter.startTime}</if>
+    <if test="swapCountFilter.endTime != null">and reservedAt &lt;= #{swapCountFilter.endTime}</if>
+    <if test="swapCountFilter.status != null">and status = #{swapCountFilter.status}</if>
+  </select>
+</mapper>

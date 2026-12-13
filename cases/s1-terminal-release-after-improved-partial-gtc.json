@@ -1,0 +1,15 @@
+{
+  "name": "s1-terminal-release-after-improved-partial-gtc",
+  "pairs": [{"pair": "BTC_USDT", "leftFraction": "0.001", "rightFraction": "0.01"}],
+  "users": {
+    "alice": {"balances": {"BTC": "2"}},
+    "bob": {"balances": {"USDT": "220"}}
+  },
+  "commands": [
+    {"op": "new", "ref": "maker", "user": "alice", "side": "ASK", "qty": "1", "price": "100"},
+    {"op": "new", "ref": "bid", "user": "bob", "side": "BID", "qty": "2", "price": "110"},
+    {"op": "new", "ref": "spend-improvement", "user": "bob", "side": "BID", "qty": "1", "price": "5"},
+    {"op": "new", "ref": "partial", "user": "alice", "side": "ASK", "qty": "0.5", "price": "109"},
+    {"op": "new", "ref": "final", "user": "alice", "side": "ASK", "qty": "0.5", "price": "109"}
+  ]
+}

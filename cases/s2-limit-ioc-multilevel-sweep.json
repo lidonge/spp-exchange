@@ -1,0 +1,16 @@
+{
+  "name": "s2-limit-ioc-multilevel-sweep",
+  "pairs": [{"pair": "BTC_USDT", "leftFraction": "0.001", "rightFraction": "0.01"}],
+  "users": {
+    "alice": {"balances": {"BTC": "1"}},
+    "carol": {"balances": {"BTC": "1"}},
+    "dave": {"balances": {"BTC": "2"}},
+    "bob": {"balances": {"USDT": "400"}}
+  },
+  "commands": [
+    {"op": "new", "ref": "ask100", "user": "alice", "side": "ASK", "qty": "1", "price": "100"},
+    {"op": "new", "ref": "ask105", "user": "carol", "side": "ASK", "qty": "1", "price": "105"},
+    {"op": "new", "ref": "ask110", "user": "dave", "side": "ASK", "qty": "2", "price": "110"},
+    {"op": "new", "ref": "iocbid", "user": "bob", "side": "BID", "qty": "3", "price": "106", "tif": "IOC"}
+  ]
+}

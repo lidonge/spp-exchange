@@ -1,0 +1,28 @@
+domain apiactivity;
+
+Entity ActivitySample short activitySample {
+    String(64) holder;
+    decimal(20,0) activityDay;
+    String(16) activityKind;
+    decimal(9,0) sourceOrder;
+    decimal(50,20) amount;
+}
+
+Contract ActivityLookup short activityLookup {
+    String(64) holder;
+}
+
+Role ActivityTotal short activityTotal, activityTotals {
+    decimal(20,0) activityDay;
+    decimal(50,20) totalBalance;
+    decimal(50,20) totalWithdraw;
+    decimal(50,20) totalDeposit;
+    decimal(50,20) totalTrade;
+    decimal(50,20) totalOrder;
+}
+
+atomic query findDailyActivity(ActivityLookup, ActivityTotal[]);
+
+readonly Scenario readDailyActivity(ActivityLookup, ActivityTotal[]) {
+    findDailyActivity(activityLookup, activityTotals);
+}

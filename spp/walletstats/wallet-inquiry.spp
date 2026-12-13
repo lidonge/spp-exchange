@@ -1,0 +1,111 @@
+domain walletinquiry;
+Enum InquiryError {
+    ASSET_MISSING: "CurrencyNotFound"
+}
+Entity InquiryOwner short inquiryOwner {
+    String(24) uuid;
+    String(10) level;
+}
+Entity InquiryAsset short inquiryAsset {
+    String(8) code;
+}
+Entity InquiryWallet short inquiryWallet {
+    String(64) account;
+    decimal(30,10) balance;
+}
+Entity WithdrawLimit short withdrawLimit {
+    String(40) limitKey;
+    String(25) action;
+    String(10) level;
+    String(24) owner;
+    String(8) asset;
+    String(10) kind;
+    String(64) account;
+    decimal(30,10) dailyTotal;
+    decimal(9,0) dailyCount;
+    decimal(30,10) monthlyTotal;
+    decimal(9,0) monthlyCount;
+}
+Entity LedgerEntry short ledgerEntry {
+    String(64) reference;
+    String(24) sourceOwner;
+    String(8) asset;
+    String(10) sourceKind;
+    String(64) sourceAccount;
+    decimal(30,10) sourceAmount;
+    decimal(20,0) postedAt;
+}
+Contract WithdrawInquiry short inquiry {
+    String(24) owner;
+    String(8) asset;
+    String(10) kind;
+    String(64) account;
+    decimal(30,10) amount;
+    String(8) mainAsset;
+    decimal(20,0) dayStart;
+    decimal(20,0) monthStart;
+    decimal(20,0) now;
+    String(10) level;
+    boolean allowed;
+}
+Role LimitEvidence short evidence, evidences {
+    decimal(30,10) dailyTotal;
+    decimal(9,0) dailyCount;
+    decimal(30,10) monthlyTotal;
+    decimal(9,0) monthlyCount;
+    decimal(20,0) dayCount;
+    decimal(30,10) dayVolume;
+    decimal(20,0) monthCount;
+    decimal(30,10) monthVolume;
+    boolean present;
+}
+take WithdrawInquiry as InquiryOwner { String uuid = owner; }
+take WithdrawInquiry as InquiryAsset { String code = asset; }
+take WithdrawInquiry as InquiryWallet { mapsame; }
+atomic query walletLimitEvidence(WithdrawInquiry, LimitEvidence);
+atomic query ownerLimitEvidence(WithdrawInquiry, LimitEvidence[]);
+atomic check checkInquiryAsset(InquiryAsset) {
+    require(inquiryAsset, InquiryError.ASSET_MISSING);
+}
+atomic calculate adoptOwnerLevel(WithdrawInquiry, InquiryOwner) {
+    inquiry.level = inquiryOwner.level;
+}
+atomic calculate decideWithdrawAllowed(WithdrawInquiry, InquiryWallet, LimitEvidence, LimitEvidence[]) {
+    inquiry.allowed = inquiryWallet.balance >= inquiry.amount;
+    if (inquiry.allowed && evidence.present) {
+        if (evidence.dailyCount != null || evidence.dailyTotal != null) {
+            inquiry.allowed = evidence.dailyCount != null && evidence.dayCount >= evidence.dailyCount
+                || evidence.dailyTotal != null && evidence.dayVolume >= evidence.dailyTotal;
+        }
+        if (inquiry.allowed && (evidence.monthlyCount != null || evidence.monthlyTotal != null)) {
+            inquiry.allowed = evidence.dailyCount != null && evidence.monthCount >= evidence.dailyCount
+                || evidence.dailyTotal != null && evidence.monthVolume >= evidence.dailyTotal;
+        }
+    }
+    if (inquiry.allowed) {
+        for (LimitEvidence row : evidences) {
+            if (row.dailyCount != null || row.dailyTotal != null) {
+                inquiry.allowed = inquiry.allowed && !(row.dailyCount != null && row.dayCount >= row.dailyCount
+                    || row.dailyTotal != null && row.dayVolume >= row.dailyTotal);
+            }
+            if (row.monthlyCount != null || row.monthlyTotal != null) {
+                inquiry.allowed = inquiry.allowed && !(row.monthlyCount != null && row.monthCount >= row.monthlyCount
+                    || row.monthlyTotal != null && row.monthVolume >= row.monthlyTotal);
+            }
+        }
+    }
+}
+readonly Scenario canWithdraw(WithdrawInquiry, InquiryOwner, InquiryAsset, InquiryWallet, LimitEvidence, LimitEvidence[]) {
+    findInquiryOwner(inquiryOwner) by inquiry;
+    if (inquiryOwner) {
+        findInquiryAsset(inquiryAsset) by inquiry;
+        checkInquiryAsset(inquiryAsset);
+        findInquiryWallet(inquiryWallet) by inquiry;
+        if (inquiryWallet) {
+            adoptOwnerLevel(inquiry, inquiryOwner);
+            walletLimitEvidence(inquiry, evidence);
+            ownerLimitEvidence(inquiry, evidences);
+            decideWithdrawAllowed(inquiry, inquiryWallet, evidence, evidences);
+        }
+    }
+}

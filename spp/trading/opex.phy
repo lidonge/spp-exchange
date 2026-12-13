@@ -1,0 +1,34 @@
+domain opex;
+phy {
+    technical service orderSequenceEngine {
+        implementation: "com.servpp.service.serial.DbSequenceEngine";
+        config sequence = "OPEX_BOOK_SEQ";
+        config datasourceUrl = "jdbc:h2:mem:opex;DB_CLOSE_DELAY=-1";
+        config driverClassName = "org.h2.Driver";
+    }
+    repository orderPool {
+        adapter jdbcObjectRepository;
+        config default = true;
+        config appDdlTables = true;
+        config persistenceMode = LOCAL; config persistenceResource = orderPool;
+        config datasourceUrl = "jdbc:h2:mem:opex;DB_CLOSE_DELAY=-1";
+        config driverClassName = "org.h2.Driver";
+    }
+    backend tradingCore {
+        adapter localJdbc;
+        at orderPool;
+        at tradingUnits;
+        repository orderPool;
+        quantumStore values;
+        config datasourceUrl = "jdbc:h2:mem:opex;DB_CLOSE_DELAY=-1";
+        config driverClassName = "org.h2.Driver";
+    }
+    quantumStore values {
+        adapter jdbcQuantum;
+        config datasourceUrl = "jdbc:h2:mem:opex;DB_CLOSE_DELAY=-1";
+        config driverClassName = "org.h2.Driver";
+        config journalTable = "opex_journal";
+        config valueTable = "opex_value";
+        config journalStore = "com.servpp.service.transaction.JdbcQuantumJournalStore";
+    }
+}

@@ -1,0 +1,26 @@
+domain accountantevents;
+
+Enum OrderMessageKind { CREATED, REJECTED, UPDATED, CANCELED, TRADE, SUBMITTED, KYC_LEVEL_UPDATED, OTHER }
+Enum AccountantOrderAction { HANDLE_NEW, HANDLE_REJECT, HANDLE_UPDATE, HANDLE_CANCEL, IGNORE }
+
+Contract AccountantOrderEvent short accountantOrderEvent {
+    OrderMessageKind kind;
+    AccountantOrderAction action;
+}
+
+atomic calculate selectAccountantOrderAction(AccountantOrderEvent) {
+    accountantOrderEvent.action = AccountantOrderAction.IGNORE;
+    if (accountantOrderEvent.kind == OrderMessageKind.CREATED) {
+        accountantOrderEvent.action = AccountantOrderAction.HANDLE_NEW;
+    } else if (accountantOrderEvent.kind == OrderMessageKind.REJECTED) {
+        accountantOrderEvent.action = AccountantOrderAction.HANDLE_REJECT;
+    } else if (accountantOrderEvent.kind == OrderMessageKind.UPDATED) {
+        accountantOrderEvent.action = AccountantOrderAction.HANDLE_UPDATE;
+    } else if (accountantOrderEvent.kind == OrderMessageKind.CANCELED) {
+        accountantOrderEvent.action = AccountantOrderAction.HANDLE_CANCEL;
+    }
+}
+
+readonly Scenario routeAccountantOrderEvent(AccountantOrderEvent) {
+    selectAccountantOrderAction(accountantOrderEvent);
+}

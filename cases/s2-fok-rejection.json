@@ -1,0 +1,16 @@
+{
+  "name": "s2-fok-rejection",
+  "pairs": [{"pair": "BTC_USDT", "leftFraction": "0.001", "rightFraction": "0.01"}],
+  "users": {
+    "alice": {"balances": {"BTC": "2"}},
+    "bob": {"balances": {"USDT": "300"}},
+    "carol": {"balances": {"BTC": "2"}},
+    "dave": {"balances": {"USDT": "200"}}
+  },
+  "commands": [
+    {"op": "new", "ref": "ask-maker", "user": "alice", "side": "ASK", "qty": "1", "price": "100"},
+    {"op": "new", "ref": "fok-bid-crossing", "user": "bob", "side": "BID", "qty": "1", "price": "100", "tif": "FOK"},
+    {"op": "new", "ref": "bid-maker", "user": "dave", "side": "BID", "qty": "1", "price": "99"},
+    {"op": "new", "ref": "fok-ask-crossing", "user": "carol", "side": "ASK", "qty": "1", "price": "99", "tif": "FOK"}
+  ]
+}

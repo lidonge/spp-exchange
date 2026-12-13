@@ -1,0 +1,218 @@
+{
+ "name": "s43-accountant-currency-price-job",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "checkpoints": [
+  {
+   "id": "same-quote",
+   "action": {
+    "tradeQuote": "USDT",
+    "withdrawQuote": "USDT",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "distinct-quotes",
+   "action": {
+    "tradeQuote": "USDT",
+    "withdrawQuote": "EUR",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "one-empty",
+   "action": {
+    "tradeQuote": "USDT",
+    "withdrawQuote": "USD",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "empty-first",
+   "action": {
+    "tradeQuote": "USD",
+    "withdrawQuote": "EUR",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "first-source-fails",
+   "action": {
+    "tradeQuote": "USDT",
+    "withdrawQuote": "EUR",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    },
+    "failingQuote": "USDT"
+   }
+  },
+  {
+   "id": "second-source-fails",
+   "action": {
+    "tradeQuote": "USDT",
+    "withdrawQuote": "EUR",
+    "prices": {
+     "USDT": [
+      {
+       "base": "BTC",
+       "buy": "10",
+       "sell": "123.456789123456789123"
+      },
+      {
+       "base": "ETH",
+       "buy": "88",
+       "sell": null
+      },
+      {
+       "base": "USDT",
+       "sell": "0"
+      }
+     ],
+     "EUR": [
+      {
+       "base": "BTC",
+       "sell": "100"
+      },
+      {
+       "base": "USDT",
+       "sell": "-0.01"
+      }
+     ]
+    },
+    "failingQuote": "EUR"
+   }
+  }
+ ]
+}

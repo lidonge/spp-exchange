@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="walletwithdraw">
+  <select id="lookupWithdrawal" resultType="result">
+    select withdrawReference, holder, amount, currency, appliedFee, destAmount, destSymbol, destAddress, destNetwork,
+      destNote, destTransactionRef, statusReason, status, applicator, withdrawType, attachment,
+      createDate, lastUpdateDate, transferMethod, otpRequired
+    from WITHDRAWALS where withdrawReference = #{withdrawalLookup.reference}
+  </select>
+</mapper>

@@ -1,0 +1,69 @@
+{
+ "name": "s02-sweep-levels",
+ "description": "A limit bid crosses three ask levels and executes at each maker price (D-010: limit orders sweep levels). Taker freeze at its limit, unused part released by ORDER_FINALIZED.",
+ "pairs": [
+  {
+   "pair": "BTC_USDT",
+   "leftFraction": "0.001",
+   "rightFraction": "0.01"
+  }
+ ],
+ "users": {
+  "alice": {
+   "balances": {
+    "BTC": "10"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  },
+  "bob": {
+   "balances": {
+    "USDT": "10000"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  }
+ },
+ "commands": [
+  {
+   "op": "new",
+   "ref": "a1",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "a2",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "101"
+  },
+  {
+   "op": "new",
+   "ref": "a3",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "2",
+   "price": "102"
+  },
+  {
+   "op": "new",
+   "ref": "b1",
+   "user": "bob",
+   "side": "BID",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "3",
+   "price": "102"
+  }
+ ]
+}

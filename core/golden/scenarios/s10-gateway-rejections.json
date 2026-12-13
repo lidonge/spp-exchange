@@ -1,0 +1,112 @@
+{
+ "name": "s10-gateway-rejections",
+ "description": "Gateway-level rejections: precision (price and quantity not a multiple of the pair fraction, checked after min/max/balance), min and max order value, order type not allowed, insufficient balance, plus accepted boundary values (smallest tick, exact balance). Rejected orders leave no trace in accountant or engine.",
+ "pairs": [
+  {
+   "pair": "BTC_USDT",
+   "leftFraction": "0.001",
+   "rightFraction": "0.01",
+   "minOrder": "0.01",
+   "maxOrder": "150000",
+   "orderTypes": "LIMIT_ORDER"
+  }
+ ],
+ "users": {
+  "alice": {
+   "balances": {
+    "BTC": "10",
+    "USDT": "1000"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  },
+  "bob": {
+   "balances": {
+    "USDT": "50"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  }
+ },
+ "commands": [
+  {
+   "op": "new",
+   "ref": "p1",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100.005"
+  },
+  {
+   "op": "new",
+   "ref": "p2",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "0.0005",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "p3",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "0.001",
+   "price": "100.01"
+  },
+  {
+   "op": "new",
+   "ref": "m1",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "0.01",
+   "price": "0.5"
+  },
+  {
+   "op": "new",
+   "ref": "m2",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "2",
+   "price": "100000"
+  },
+  {
+   "op": "new",
+   "ref": "t1",
+   "user": "alice",
+   "side": "ASK",
+   "type": "MARKET",
+   "tif": "IOC",
+   "qty": "1"
+  },
+  {
+   "op": "new",
+   "ref": "f1",
+   "user": "bob",
+   "side": "BID",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "f2",
+   "user": "bob",
+   "side": "BID",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "2",
+   "price": "25"
+  }
+ ]
+}

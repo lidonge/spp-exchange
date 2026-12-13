@@ -1,0 +1,31 @@
+domain accountantpricing;
+
+Contract AccountantQuoteSettings short accountantQuoteSettings {
+    String(24) tradeQuote;
+    String(24) withdrawQuote;
+    boolean refreshWithdrawQuote;
+}
+
+Contract AccountantSellRate short accountantSellRate {
+    decimal(60,36) sellPrice;
+    decimal(60,36) effectiveRate;
+}
+
+atomic calculate chooseAccountantQuotes(AccountantQuoteSettings) {
+    accountantQuoteSettings.refreshWithdrawQuote = accountantQuoteSettings.tradeQuote != accountantQuoteSettings.withdrawQuote;
+}
+
+atomic calculate chooseAccountantRate(AccountantSellRate) {
+    accountantSellRate.effectiveRate = 0;
+    if (accountantSellRate.sellPrice != null) {
+        accountantSellRate.effectiveRate = accountantSellRate.sellPrice;
+    }
+}
+
+readonly Scenario planAccountantQuoteRefresh(AccountantQuoteSettings) {
+    chooseAccountantQuotes(accountantQuoteSettings);
+}
+
+readonly Scenario prepareAccountantRate(AccountantSellRate) {
+    chooseAccountantRate(accountantSellRate);
+}

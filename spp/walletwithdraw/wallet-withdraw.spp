@@ -1,0 +1,34 @@
+domain walletwithdraw;
+
+Entity Withdrawal short withdrawal, withdrawals {
+    String(64) withdrawReference;
+    String(64) holder;
+    decimal(46,20) amount;
+    String(24) currency;
+    decimal(46,20) appliedFee;
+    decimal(46,20) destAmount;
+    String(24) destSymbol;
+    String(255) destAddress;
+    String(64) destNetwork;
+    String(1024) destNote;
+    String(255) destTransactionRef;
+    String(1024) statusReason;
+    String(40) status;
+    String(64) applicator;
+    String(24) withdrawType;
+    String(1024) attachment;
+    String(40) createDate;
+    String(40) lastUpdateDate;
+    String(32) transferMethod;
+    decimal(9,0) otpRequired;
+}
+
+Contract WithdrawalLookup short withdrawalLookup {
+    String(64) reference;
+}
+
+atomic query lookupWithdrawal(WithdrawalLookup, Withdrawal[]);
+
+readonly Scenario readWithdrawal(WithdrawalLookup, Withdrawal[]) {
+    lookupWithdrawal(withdrawalLookup, withdrawals);
+}

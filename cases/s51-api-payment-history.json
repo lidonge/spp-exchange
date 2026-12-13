@@ -1,0 +1,491 @@
+{
+ "name": "s51-api-payment-history",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2,
+     "display_order": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4,
+     "display_order": 1
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0,
+     "display_order": 3
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice|Anderson",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol|Clark",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "dora",
+     "title": "Dora|Dunn",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "1",
+     "title": "system",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "1",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "10",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "2",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "7",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "1000",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "20",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "CASHOUT",
+     "currency": "ETH",
+     "balance": "3",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.25",
+     "version": 0
+    }
+   ],
+   "wallet_stat_exclusion": [
+    {
+     "wallet_id": 6
+    }
+   ],
+   "transaction": [],
+   "user_transaction": [],
+   "deposits": [
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d1",
+     "currency": "USDT",
+     "amount": "50.1234567890123456",
+     "transaction_ref": "r1",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-02 09:00:00",
+     "network": "FIXTURE",
+     "note": "original transfer",
+     "attachment": "fixture-receipt",
+     "transfer_method": "CARD"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d2",
+     "currency": "USDT",
+     "amount": "25.5",
+     "transaction_ref": "r2",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-05 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d3",
+     "currency": "BTC",
+     "amount": "0.5",
+     "transaction_ref": "r3",
+     "source_address": "addr-b",
+     "status": "INVALID",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-03 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d4",
+     "currency": "USDT",
+     "amount": "1",
+     "transaction_ref": "r4",
+     "source_address": "addr-c",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-04 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d5",
+     "currency": "USDT",
+     "amount": "3",
+     "transaction_ref": "r5",
+     "source_address": "addr-a",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-07 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d6",
+     "currency": "BTC",
+     "amount": "0.2",
+     "transaction_ref": "r6",
+     "source_address": "addr-d",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-08 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d7",
+     "currency": "USDT",
+     "amount": "98765432109876543.21",
+     "transaction_ref": "r7",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-09 09:00:00"
+    }
+   ],
+   "withdraws": [
+    {
+     "uuid": "alice",
+     "applied_fee": "0.5",
+     "dest_address": "dest-x",
+     "dest_transaction_ref": "h1",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd1",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "30",
+     "status": "DONE",
+     "create_date": "2026-01-03 09:00:00",
+     "dest_amount": "29.5",
+     "dest_symbol": "USDT",
+     "dest_network": "FIXTURE",
+     "dest_notes": "sent",
+     "status_reason": "settled",
+     "applicator": "fixture-admin",
+     "attachment": "fixture-payout",
+     "last_update_date": "2026-01-03 10:00:00",
+     "otp_required": 1
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd2",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "20",
+     "status": "REQUESTED",
+     "create_date": "2026-01-03 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0.25",
+     "dest_address": "dest-y",
+     "dest_transaction_ref": "h3",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd3",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "7.25",
+     "status": "CANCELED",
+     "create_date": "2026-01-06 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd4",
+     "currency": "BTC",
+     "wallet": 3,
+     "amount": "0.1",
+     "status": "DONE",
+     "create_date": "2026-01-04 10:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd5",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "2",
+     "status": "DONE",
+     "create_date": "2026-01-04 11:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0.1",
+     "dest_address": "dest-z",
+     "dest_transaction_ref": "h6",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd6",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "1.5",
+     "status": "ACCEPTED",
+     "create_date": "2026-01-07 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-w",
+     "dest_transaction_ref": "h7",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd7",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "4",
+     "status": "REJECTED",
+     "create_date": "2026-01-08 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-v",
+     "dest_transaction_ref": "h8",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd8",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "12345678901234567.89",
+     "status": "DONE",
+     "create_date": "2026-01-09 10:00:00"
+    }
+   ],
+   "reserved_transfer": []
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "deposit-default",
+   "action": {
+    "method": "apiFullDepositHistory",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "deposit-missing",
+   "action": {
+    "method": "apiFullDepositHistory",
+    "user": "missing"
+   }
+  },
+  {
+   "id": "deposit-page",
+   "action": {
+    "method": "apiFullDepositHistory",
+    "user": "alice",
+    "limit": 1,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "deposit-date-range",
+   "action": {
+    "method": "apiFullDepositHistory",
+    "user": "alice",
+    "startTime": "2026-01-01T00:00:00",
+    "endTime": "2026-01-03T00:00:00"
+   }
+  },
+  {
+   "id": "withdraw-default",
+   "action": {
+    "method": "apiFullWithdrawHistory",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "withdraw-missing",
+   "action": {
+    "method": "apiFullWithdrawHistory",
+    "user": "missing"
+   }
+  },
+  {
+   "id": "withdraw-selection",
+   "action": {
+    "method": "apiFullWithdrawHistory",
+    "user": "alice",
+    "currency": "USDT",
+    "status": "DONE"
+   }
+  },
+  {
+   "id": "withdraw-status-hidden",
+   "action": {
+    "method": "apiFullWithdrawHistory",
+    "user": "alice",
+    "status": "REQUESTED"
+   }
+  },
+  {
+   "id": "admin-deposit-all",
+   "action": {
+    "method": "apiAdminDeposits"
+   }
+  },
+  {
+   "id": "admin-deposit-source",
+   "action": {
+    "method": "apiAdminDeposits",
+    "sourceAddress": "addr-a"
+   }
+  },
+  {
+   "id": "admin-deposit-status",
+   "action": {
+    "method": "apiAdminDeposits",
+    "status": [
+     "INVALID"
+    ]
+   }
+  },
+  {
+   "id": "admin-deposit-page",
+   "action": {
+    "method": "apiAdminDeposits",
+    "uuid": "alice",
+    "limit": 1,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "admin-deposit-not-found",
+   "action": {
+    "method": "apiAdminDeposits",
+    "transactionRef": "nope"
+   }
+  },
+  {
+   "id": "admin-withdraw-all",
+   "action": {
+    "method": "apiAdminWithdraws"
+   }
+  },
+  {
+   "id": "admin-withdraw-ref",
+   "action": {
+    "method": "apiAdminWithdraws",
+    "withdrawUuid": "wd1"
+   }
+  },
+  {
+   "id": "admin-withdraw-status",
+   "action": {
+    "method": "apiAdminWithdraws",
+    "status": [
+     "REQUESTED"
+    ]
+   }
+  },
+  {
+   "id": "admin-withdraw-page",
+   "action": {
+    "method": "apiAdminWithdraws",
+    "uuid": "alice",
+    "limit": 2,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "admin-withdraw-not-found",
+   "action": {
+    "method": "apiAdminWithdraws",
+    "destTxRef": "nope"
+   }
+  }
+ ]
+}

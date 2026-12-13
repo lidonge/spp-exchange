@@ -1,0 +1,65 @@
+{"scenario":"s12-fifo-same-price","description":"Time priority inside one price level: three asks at 100 are filled in arrival order, the third partially.","settle":"auto","opexCommit":"c246a3cf6d1662a2e6048fc7a247add3a91c767e"}
+{"step":0,"cmd":"initial state"}
+{"ev":"balance","changed":{"alice|BTC":{"main":"10","frozen":"0"},"bob|BTC":{"main":"10","frozen":"0"},"carol|BTC":{"main":"10","frozen":"0"},"dave|USDT":{"main":"10000","frozen":"0"}}}
+{"step":1,"cmd":"new a1 alice BTC_USDT ASK LIMIT/GTC price=100 qty=1"}
+{"ev":"gateway","ref":"a1","result":"accepted","priceTicks":10000,"qtyTicks":1000}
+{"ev":"fa.create","n":1,"category":"ORDER_CREATE","symbol":"BTC","amount":"1","from":"alice/MAIN","to":"alice/EXCHANGE","parent":null,"pointer":"a1"}
+{"ev":"engine.create","ouid":"a1","eid":1,"side":"ASK","priceTicks":10000,"qtyTicks":1000}
+{"ev":"acct.order","ouid":"a1","status":"NEW","executedQty":"0"}
+{"ev":"order","changed":{"a1":{"status":"NEW","acctRowStatus":"REQUESTED","filled":"0","frozenLeft":"1"}}}
+{"ev":"balance","changed":{"alice|BTC":{"main":"9","frozen":"1"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[],"asks":[{"price":"100","orders":["a1:1"]}]}}}
+{"step":2,"cmd":"new b1 bob BTC_USDT ASK LIMIT/GTC price=100 qty=1"}
+{"ev":"gateway","ref":"b1","result":"accepted","priceTicks":10000,"qtyTicks":1000}
+{"ev":"fa.create","n":2,"category":"ORDER_CREATE","symbol":"BTC","amount":"1","from":"bob/MAIN","to":"bob/EXCHANGE","parent":null,"pointer":"b1"}
+{"ev":"engine.create","ouid":"b1","eid":2,"side":"ASK","priceTicks":10000,"qtyTicks":1000}
+{"ev":"acct.order","ouid":"b1","status":"NEW","executedQty":"0"}
+{"ev":"order","changed":{"b1":{"status":"NEW","acctRowStatus":"REQUESTED","filled":"0","frozenLeft":"1"}}}
+{"ev":"balance","changed":{"bob|BTC":{"main":"9","frozen":"1"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[],"asks":[{"price":"100","orders":["a1:1","b1:1"]}]}}}
+{"step":3,"cmd":"new c1 carol BTC_USDT ASK LIMIT/GTC price=100 qty=1"}
+{"ev":"gateway","ref":"c1","result":"accepted","priceTicks":10000,"qtyTicks":1000}
+{"ev":"fa.create","n":3,"category":"ORDER_CREATE","symbol":"BTC","amount":"1","from":"carol/MAIN","to":"carol/EXCHANGE","parent":null,"pointer":"c1"}
+{"ev":"engine.create","ouid":"c1","eid":3,"side":"ASK","priceTicks":10000,"qtyTicks":1000}
+{"ev":"acct.order","ouid":"c1","status":"NEW","executedQty":"0"}
+{"ev":"order","changed":{"c1":{"status":"NEW","acctRowStatus":"REQUESTED","filled":"0","frozenLeft":"1"}}}
+{"ev":"balance","changed":{"carol|BTC":{"main":"9","frozen":"1"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[],"asks":[{"price":"100","orders":["a1:1","b1:1","c1:1"]}]}}}
+{"step":4,"cmd":"new d1 dave BTC_USDT BID LIMIT/GTC price=100 qty=2.5"}
+{"ev":"gateway","ref":"d1","result":"accepted","priceTicks":10000,"qtyTicks":2500}
+{"ev":"fa.create","n":4,"category":"ORDER_CREATE","symbol":"USDT","amount":"250","from":"dave/MAIN","to":"dave/EXCHANGE","parent":null,"pointer":"d1"}
+{"ev":"engine.create","ouid":"d1","eid":4,"side":"BID","priceTicks":10000,"qtyTicks":2500}
+{"ev":"engine.trade","seq":1,"taker":"d1","maker":"a1","makerPriceTicks":10000,"takerPriceTicks":10000,"qtyTicks":1000,"takerRemainedTicks":1500,"makerRemainedTicks":0}
+{"ev":"engine.trade","seq":2,"taker":"d1","maker":"b1","makerPriceTicks":10000,"takerPriceTicks":10000,"qtyTicks":1000,"takerRemainedTicks":500,"makerRemainedTicks":0}
+{"ev":"engine.trade","seq":3,"taker":"d1","maker":"c1","makerPriceTicks":10000,"takerPriceTicks":10000,"qtyTicks":500,"takerRemainedTicks":0,"makerRemainedTicks":500}
+{"ev":"acct.order","ouid":"d1","status":"NEW","executedQty":"0"}
+{"ev":"acct.orderUpdate","ouid":"d1","status":"PARTIALLY_FILLED","remainedQty":"1.5"}
+{"ev":"acct.orderUpdate","ouid":"a1","status":"FILLED","remainedQty":"0"}
+{"ev":"acct.trade","seq":1,"taker":"d1","maker":"a1","takerSide":"BID","makerPrice":"100","takerLimitPrice":"100","qty":"1","takerFee":"0","takerFeeAsset":"BTC","makerFee":"0","makerFeeAsset":"USDT"}
+{"ev":"fa.create","n":5,"category":"TRADE","symbol":"USDT","amount":"100","from":"dave/EXCHANGE","to":"alice/MAIN","parent":4,"pointer":"d1"}
+{"ev":"fa.create","n":6,"category":"TRADE","symbol":"BTC","amount":"1","from":"alice/EXCHANGE","to":"dave/MAIN","parent":1,"pointer":"a1"}
+{"ev":"fa.create","n":7,"category":"FEE","symbol":"USDT","amount":"0","from":"alice/MAIN","to":"platform/EXCHANGE","parent":1,"pointer":"d1"}
+{"ev":"fa.create","n":8,"category":"FEE","symbol":"BTC","amount":"0","from":"dave/MAIN","to":"platform/EXCHANGE","parent":4,"pointer":"a1"}
+{"ev":"acct.orderUpdate","ouid":"d1","status":"PARTIALLY_FILLED","remainedQty":"0.5"}
+{"ev":"acct.orderUpdate","ouid":"b1","status":"FILLED","remainedQty":"0"}
+{"ev":"acct.trade","seq":2,"taker":"d1","maker":"b1","takerSide":"BID","makerPrice":"100","takerLimitPrice":"100","qty":"1","takerFee":"0","takerFeeAsset":"BTC","makerFee":"0","makerFeeAsset":"USDT"}
+{"ev":"fa.create","n":9,"category":"TRADE","symbol":"USDT","amount":"100","from":"dave/EXCHANGE","to":"bob/MAIN","parent":5,"pointer":"d1"}
+{"ev":"fa.create","n":10,"category":"TRADE","symbol":"BTC","amount":"1","from":"bob/EXCHANGE","to":"dave/MAIN","parent":2,"pointer":"b1"}
+{"ev":"fa.create","n":11,"category":"FEE","symbol":"USDT","amount":"0","from":"bob/MAIN","to":"platform/EXCHANGE","parent":2,"pointer":"d1"}
+{"ev":"fa.create","n":12,"category":"FEE","symbol":"BTC","amount":"0","from":"dave/MAIN","to":"platform/EXCHANGE","parent":5,"pointer":"b1"}
+{"ev":"acct.orderUpdate","ouid":"d1","status":"FILLED","remainedQty":"0"}
+{"ev":"acct.orderUpdate","ouid":"c1","status":"PARTIALLY_FILLED","remainedQty":"0.5"}
+{"ev":"acct.trade","seq":3,"taker":"d1","maker":"c1","takerSide":"BID","makerPrice":"100","takerLimitPrice":"100","qty":"0.5","takerFee":"0","takerFeeAsset":"BTC","makerFee":"0","makerFeeAsset":"USDT"}
+{"ev":"fa.create","n":13,"category":"TRADE","symbol":"USDT","amount":"50","from":"dave/EXCHANGE","to":"carol/MAIN","parent":9,"pointer":"d1"}
+{"ev":"fa.create","n":14,"category":"TRADE","symbol":"BTC","amount":"0.5","from":"carol/EXCHANGE","to":"dave/MAIN","parent":3,"pointer":"c1"}
+{"ev":"fa.create","n":15,"category":"FEE","symbol":"USDT","amount":"0","from":"carol/MAIN","to":"platform/EXCHANGE","parent":3,"pointer":"d1"}
+{"ev":"fa.create","n":16,"category":"FEE","symbol":"BTC","amount":"0","from":"dave/MAIN","to":"platform/EXCHANGE","parent":9,"pointer":"c1"}
+{"ev":"order","changed":{"a1":{"status":"FILLED","acctRowStatus":"FILLED","filled":"1","frozenLeft":"0"},"b1":{"status":"FILLED","acctRowStatus":"FILLED","filled":"1","frozenLeft":"0"},"c1":{"status":"PARTIALLY_FILLED","acctRowStatus":"REQUESTED","filled":"0.5","frozenLeft":"0.5"},"d1":{"status":"FILLED","acctRowStatus":"FILLED","filled":"2.5","frozenLeft":"0"}}}
+{"ev":"balance","changed":{"alice|BTC":{"main":"9","frozen":"0"},"alice|USDT":{"main":"100","frozen":"0"},"bob|BTC":{"main":"9","frozen":"0"},"bob|USDT":{"main":"100","frozen":"0"},"carol|BTC":{"main":"9","frozen":"0.5"},"carol|USDT":{"main":"50","frozen":"0"},"dave|BTC":{"main":"2.5","frozen":"0"},"dave|USDT":{"main":"9750","frozen":"0"}}}
+{"ev":"book","changed":{"BTC_USDT":{"bids":[],"asks":[{"price":"100","orders":["c1:0.5"]}]}}}
+{"step":"end","cmd":"final"}
+{"ev":"final.orders","orders":{"a1":"FILLED FILLED 1 0","b1":"FILLED FILLED 1 0","c1":"PARTIALLY_FILLED REQUESTED 0.5 0.5","d1":"FILLED FILLED 2.5 0"}}
+{"ev":"final.balances","main|frozen":{"alice|BTC":"9 / 0","alice|USDT":"100 / 0","bob|BTC":"9 / 0","bob|USDT":"100 / 0","carol|BTC":"9 / 0.5","carol|USDT":"50 / 0","dave|BTC":"2.5 / 0","dave|USDT":"9750 / 0"}}
+{"ev":"final.book","book":{"BTC_USDT":{"bids":[],"asks":[{"price":"100","orders":["c1:0.5"]}]}}}
+{"conservation":"BTC","result":"ok","total":"30","expected":"30"}
+{"conservation":"USDT","result":"ok","total":"10000","expected":"10000"}

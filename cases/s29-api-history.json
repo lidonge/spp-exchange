@@ -1,0 +1,1476 @@
+{
+ "name": "s29-api-history",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2,
+     "display_order": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4,
+     "display_order": 1
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0,
+     "display_order": 3
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice|Anderson",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol|Clark",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "dora",
+     "title": "Dora|Dunn",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "1",
+     "title": "system",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "1",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "10",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "2",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "7",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "1000",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "20",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "CASHOUT",
+     "currency": "ETH",
+     "balance": "3",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.25",
+     "version": 0
+    }
+   ],
+   "wallet_stat_exclusion": [
+    {
+     "wallet_id": 6
+    }
+   ],
+   "transaction": [
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-1",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-2",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "t-3",
+     "transfer_category": "NO_CATEGORY",
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "4",
+     "dest_amount": "4",
+     "transfer_ref": "trade-1",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-03 12:00:00",
+     "description": "fill 1"
+    },
+    {
+     "source_wallet": 3,
+     "dest_wallet": 11,
+     "source_amount": "0.5",
+     "dest_amount": "0.5",
+     "transfer_ref": "trade-2",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-04 12:00:00"
+    },
+    {
+     "source_wallet": 7,
+     "dest_wallet": 1,
+     "source_amount": "20",
+     "dest_amount": "20",
+     "transfer_ref": "trade-3",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-05 12:00:00",
+     "description": "fill 3"
+    },
+    {
+     "source_wallet": 2,
+     "dest_wallet": 1,
+     "source_amount": "2.5",
+     "dest_amount": "2.5",
+     "transfer_ref": "trade-4",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-06 12:00:00",
+     "description": "fill 4"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 7,
+     "source_amount": "8",
+     "dest_amount": "8",
+     "transfer_ref": "swap-1",
+     "transfer_category": "SWAP",
+     "transaction_date": "2026-01-06 13:00:00",
+     "description": "swap"
+    },
+    {
+     "source_wallet": 11,
+     "dest_wallet": 3,
+     "source_amount": "0.25",
+     "dest_amount": "0.25",
+     "transfer_ref": "trade-5",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-07 12:00:00",
+     "description": "fill 5"
+    },
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "12345678901234567.89",
+     "dest_amount": "12345678901234567.89",
+     "transfer_ref": "trade-wide",
+     "transfer_category": "TRADE",
+     "transaction_date": "2026-01-09 12:00:00",
+     "description": "wide"
+    }
+   ],
+   "user_transaction": [
+    {
+     "uuid": "u1",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "100.456",
+     "balance_change": "100.456",
+     "category": "DEPOSIT",
+     "description": "first deposit",
+     "date": "2026-01-02 10:00:00"
+    },
+    {
+     "uuid": "u2",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "90.129",
+     "balance_change": "-10.327",
+     "category": "TRADE",
+     "description": "buy",
+     "date": "2026-01-03 11:00:00"
+    },
+    {
+     "uuid": "u3",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.12345",
+     "balance_change": "0.12345",
+     "category": "TRADE",
+     "description": "btc leg",
+     "date": "2026-01-03 12:00:00"
+    },
+    {
+     "uuid": "u4",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "80",
+     "balance_change": "-10.129",
+     "category": "WITHDRAW",
+     "description": null,
+     "date": "2026-01-04 09:30:00"
+    },
+    {
+     "uuid": "u5",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "ETH",
+     "balance": "3.9",
+     "balance_change": "1.5",
+     "category": "SWAP",
+     "description": "swap in",
+     "date": "2026-01-04 18:00:00"
+    },
+    {
+     "uuid": "u6",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "70.9999",
+     "balance_change": "-9",
+     "category": "TRADE",
+     "description": "buy 2",
+     "date": "2026-01-05 08:00:00"
+    },
+    {
+     "uuid": "u7",
+     "owner_id": 2,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "5",
+     "balance_change": "5",
+     "category": "DEPOSIT",
+     "description": "bob deposit",
+     "date": "2026-01-03 10:00:00"
+    },
+    {
+     "uuid": "u8",
+     "owner_id": 1,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.004",
+     "balance_change": "-70",
+     "category": "FEE",
+     "description": "dust",
+     "date": "2026-01-06 07:00:00"
+    },
+    {
+     "uuid": "u20",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.00456",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 0",
+     "date": "2026-01-07 01:00:00"
+    },
+    {
+     "uuid": "u21",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.000123",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 1",
+     "date": "2026-01-07 02:00:00"
+    },
+    {
+     "uuid": "u22",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.007",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 2",
+     "date": "2026-01-07 03:00:00"
+    },
+    {
+     "uuid": "u23",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.00705",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 3",
+     "date": "2026-01-07 04:00:00"
+    },
+    {
+     "uuid": "u24",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.0301",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 4",
+     "date": "2026-01-07 05:00:00"
+    },
+    {
+     "uuid": "u25",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "12.3456",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 5",
+     "date": "2026-01-07 06:00:00"
+    },
+    {
+     "uuid": "u26",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.00004567",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 6",
+     "date": "2026-01-07 07:00:00"
+    },
+    {
+     "uuid": "u27",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "BTC",
+     "balance": "0.00009",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 7",
+     "date": "2026-01-07 08:00:00"
+    },
+    {
+     "uuid": "u28",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "ETH",
+     "balance": "0.9",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 8",
+     "date": "2026-01-07 09:00:00"
+    },
+    {
+     "uuid": "u29",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "0.0000000012",
+     "balance_change": "1",
+     "category": "TRADE",
+     "description": "digits 9",
+     "date": "2026-01-07 10:00:00"
+    },
+    {
+     "uuid": "u30",
+     "owner_id": 4,
+     "tx_id": 1,
+     "currency": "USDT",
+     "balance": "12345678901234567.891",
+     "balance_change": "12345678901234567.891",
+     "category": "TRADE",
+     "description": "wide",
+     "date": "2026-01-08 01:00:00"
+    }
+   ],
+   "deposits": [
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d1",
+     "currency": "USDT",
+     "amount": "50",
+     "transaction_ref": "r1",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-02 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d2",
+     "currency": "USDT",
+     "amount": "25.5",
+     "transaction_ref": "r2",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-05 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d3",
+     "currency": "BTC",
+     "amount": "0.5",
+     "transaction_ref": "r3",
+     "source_address": "addr-b",
+     "status": "INVALID",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-03 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d4",
+     "currency": "USDT",
+     "amount": "1",
+     "transaction_ref": "r4",
+     "source_address": "addr-c",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-04 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d5",
+     "currency": "USDT",
+     "amount": "3",
+     "transaction_ref": "r5",
+     "source_address": "addr-a",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-07 09:00:00"
+    },
+    {
+     "uuid": "bob",
+     "deposit_uuid": "d6",
+     "currency": "BTC",
+     "amount": "0.2",
+     "transaction_ref": "r6",
+     "source_address": "addr-d",
+     "status": "PROCESSING",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-08 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "deposit_uuid": "d7",
+     "currency": "USDT",
+     "amount": "98765432109876543.21",
+     "transaction_ref": "r7",
+     "source_address": "addr-a",
+     "status": "DONE",
+     "deposit_type": "ON_CHAIN",
+     "create_date": "2026-01-09 09:00:00"
+    }
+   ],
+   "withdraws": [
+    {
+     "uuid": "alice",
+     "applied_fee": "0.5",
+     "dest_address": "dest-x",
+     "dest_transaction_ref": "h1",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd1",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "30",
+     "status": "DONE",
+     "create_date": "2026-01-03 09:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd2",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "20",
+     "status": "REQUESTED",
+     "create_date": "2026-01-03 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0.25",
+     "dest_address": "dest-y",
+     "dest_transaction_ref": "h3",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd3",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "7.25",
+     "status": "CANCELED",
+     "create_date": "2026-01-06 10:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd4",
+     "currency": "BTC",
+     "wallet": 3,
+     "amount": "0.1",
+     "status": "DONE",
+     "create_date": "2026-01-04 10:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd5",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "2",
+     "status": "DONE",
+     "create_date": "2026-01-04 11:00:00"
+    },
+    {
+     "uuid": "bob",
+     "applied_fee": "0.1",
+     "dest_address": "dest-z",
+     "dest_transaction_ref": "h6",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd6",
+     "currency": "USDT",
+     "wallet": 2,
+     "amount": "1.5",
+     "status": "ACCEPTED",
+     "create_date": "2026-01-07 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-w",
+     "dest_transaction_ref": "h7",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd7",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "4",
+     "status": "REJECTED",
+     "create_date": "2026-01-08 11:00:00"
+    },
+    {
+     "uuid": "alice",
+     "applied_fee": "0",
+     "dest_address": "dest-v",
+     "dest_transaction_ref": "h8",
+     "withdraw_type": "ON_CHAIN",
+     "withdraw_uuid": "wd8",
+     "currency": "USDT",
+     "wallet": 1,
+     "amount": "12345678901234567.89",
+     "status": "DONE",
+     "create_date": "2026-01-09 10:00:00"
+    }
+   ],
+   "reserved_transfer": [
+    {
+     "reserve_number": "r1",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "100",
+     "reserved_dest_amount": "0.0016",
+     "reserve_date": "2026-01-02 08:00:00",
+     "exp_date": "2026-01-02 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    },
+    {
+     "reserve_number": "r2",
+     "source_symbol": "BTC",
+     "dest_symbol": "USDT",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "0.1",
+     "reserved_dest_amount": "6000",
+     "reserve_date": "2026-01-03 08:00:00",
+     "exp_date": "2026-01-03 08:05:00",
+     "status": "Expired",
+     "rate": "60000"
+    },
+    {
+     "reserve_number": "r3",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "bob",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "bob",
+     "source_amount": "50",
+     "reserved_dest_amount": "0.0008",
+     "reserve_date": "2026-01-04 08:00:00",
+     "status": "Created"
+    },
+    {
+     "reserve_number": "r4",
+     "source_symbol": "USDT",
+     "dest_symbol": "ETH",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "10",
+     "reserved_dest_amount": "0.5",
+     "reserve_date": "2026-01-05 08:00:00",
+     "exp_date": "2026-01-05 08:05:00",
+     "status": "Created",
+     "rate": "0.05"
+    },
+    {
+     "reserve_number": "r5",
+     "source_symbol": "BTC",
+     "dest_symbol": "ETH",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "carol",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "carol",
+     "source_amount": "1",
+     "reserved_dest_amount": "20",
+     "reserve_date": "2026-01-06 08:00:00",
+     "exp_date": "2026-01-06 08:05:00",
+     "status": "Committed",
+     "rate": "20"
+    },
+    {
+     "reserve_number": "r6",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "5",
+     "reserved_dest_amount": "0.00008",
+     "reserve_date": "2026-01-07 08:00:00",
+     "exp_date": "2026-01-07 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    },
+    {
+     "reserve_number": "r7",
+     "source_symbol": "USDT",
+     "dest_symbol": "BTC",
+     "sender_wallet_type": "MAIN",
+     "sender_uuid": "alice",
+     "receiver_wallet_type": "MAIN",
+     "receiver_uuid": "alice",
+     "source_amount": "12345678901234567.89",
+     "reserved_dest_amount": "0.0016",
+     "reserve_date": "2026-01-09 08:00:00",
+     "exp_date": "2026-01-09 08:05:00",
+     "status": "Committed",
+     "rate": "0.000016"
+    }
+   ]
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "api-apiTransactions-1",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTransactions-2",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTransactions-3",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "limit": 2,
+    "offset": 2,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTransactions-4",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "currency": "USDT"
+   }
+  },
+  {
+   "id": "api-apiTransactions-5",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "category": "TRADE"
+   }
+  },
+  {
+   "id": "api-apiTransactions-6",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "startTime": "2026-01-02T10:00:00",
+    "endTime": "2026-01-04T09:30:00",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTransactions-7",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "limit": 20,
+    "currency": "ETH",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTransactions-8",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "category": "FEE"
+   }
+  },
+  {
+   "id": "api-apiTransactions-9",
+   "action": {
+    "method": "apiTransactions",
+    "user": "bob"
+   }
+  },
+  {
+   "id": "api-apiTransactions-10",
+   "action": {
+    "method": "apiTransactions",
+    "user": "dora",
+    "limit": 20,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTransactions-11",
+   "action": {
+    "method": "apiTransactions",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiTransactions-12",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTransactionsCount-1",
+   "action": {
+    "method": "apiTransactionsCount",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTransactionsCount-2",
+   "action": {
+    "method": "apiTransactionsCount",
+    "user": "alice",
+    "currency": "USDT",
+    "category": "TRADE"
+   }
+  },
+  {
+   "id": "api-apiTransactionsCount-3",
+   "action": {
+    "method": "apiTransactionsCount",
+    "user": "alice",
+    "startTime": "2026-01-02T10:00:00",
+    "endTime": "2026-01-04T09:30:00"
+   }
+  },
+  {
+   "id": "api-apiTransactionsCount-4",
+   "action": {
+    "method": "apiTransactionsCount",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiDeposits-1",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiDeposits-2",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiDeposits-3",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice",
+    "currency": "USDT"
+   }
+  },
+  {
+   "id": "api-apiDeposits-4",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice",
+    "limit": 1,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiDeposits-5",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice",
+    "startTime": "2026-01-02T09:00:00",
+    "endTime": "2026-01-05T09:00:00",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiDeposits-6",
+   "action": {
+    "method": "apiDeposits",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiDepositsCount-1",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiDepositsCount-2",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "alice",
+    "currency": "USDT",
+    "startTime": "2026-01-02T09:00:00"
+   }
+  },
+  {
+   "id": "api-apiDepositsCount-3",
+   "action": {
+    "method": "apiDepositsCount",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiWithdraws-1",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiWithdraws-2",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiWithdraws-3",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "status": "DONE"
+   }
+  },
+  {
+   "id": "api-apiWithdraws-4",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "status": "REQUESTED"
+   }
+  },
+  {
+   "id": "api-apiWithdraws-5",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "currency": "USDT",
+    "limit": 1,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiWithdraws-6",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "startTime": "2026-01-03T09:00:00",
+    "endTime": "2026-01-06T10:00:00",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiWithdraws-7",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiWithdrawsCount-1",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiWithdrawsCount-2",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice",
+    "status": "CANCELED"
+   }
+  },
+  {
+   "id": "api-apiWithdrawsCount-3",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "alice",
+    "currency": "USDT",
+    "startTime": "2026-01-03T10:00:00"
+   }
+  },
+  {
+   "id": "api-apiWithdrawsCount-4",
+   "action": {
+    "method": "apiWithdrawsCount",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiAdminSummary-1",
+   "action": {
+    "method": "apiAdminSummary",
+    "limit": 100,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSummary-2",
+   "action": {
+    "method": "apiAdminSummary",
+    "limit": 100,
+    "userId": "bob"
+   }
+  },
+  {
+   "id": "api-apiAdminSummary-3",
+   "action": {
+    "method": "apiAdminSummary",
+    "currency": "USDT",
+    "limit": 3,
+    "offset": 2,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiTradeSummary-1",
+   "action": {
+    "method": "apiTradeSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTradeSummary-2",
+   "action": {
+    "method": "apiTradeSummary",
+    "startTime": "2026-01-03T12:00:00",
+    "endTime": "2026-01-05T08:00:00",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTradeSummary-3",
+   "action": {
+    "method": "apiTradeSummary",
+    "limit": 1,
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiTradeSummary-4",
+   "action": {
+    "method": "apiTradeSummary",
+    "user": "bob"
+   }
+  },
+  {
+   "id": "api-apiDepositSummary-1",
+   "action": {
+    "method": "apiDepositSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiDepositSummary-2",
+   "action": {
+    "method": "apiDepositSummary",
+    "startTime": "2026-01-03T09:00:00",
+    "endTime": "2026-01-05T09:00:00",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiDepositSummary-3",
+   "action": {
+    "method": "apiDepositSummary",
+    "limit": 1,
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiDepositSummary-4",
+   "action": {
+    "method": "apiDepositSummary",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiWithdrawSummary-1",
+   "action": {
+    "method": "apiWithdrawSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiWithdrawSummary-2",
+   "action": {
+    "method": "apiWithdrawSummary",
+    "startTime": "2026-01-04T10:00:00",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiWithdrawSummary-3",
+   "action": {
+    "method": "apiWithdrawSummary",
+    "limit": 1,
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-apiWithdrawSummary-4",
+   "action": {
+    "method": "apiWithdrawSummary",
+    "user": "zed"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-1",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": null
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-2",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-3",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": "alice"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-4",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": "bob"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-5",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": "carol"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-6",
+   "action": {
+    "method": "apiAdminSwaps",
+    "userId": "zed"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-7",
+   "action": {
+    "method": "apiAdminSwaps",
+    "sourceSymbol": "USDT",
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-8",
+   "action": {
+    "method": "apiAdminSwaps",
+    "destSymbol": "ETH",
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-9",
+   "action": {
+    "method": "apiAdminSwaps",
+    "sourceSymbol": "USDT",
+    "destSymbol": "BTC",
+    "userId": null
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-10",
+   "action": {
+    "method": "apiAdminSwaps",
+    "status": "Created",
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-11",
+   "action": {
+    "method": "apiAdminSwaps",
+    "status": "Committed",
+    "userId": "alice"
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-12",
+   "action": {
+    "method": "apiAdminSwaps",
+    "startTime": "2026-01-03T08:00:00",
+    "endTime": "2026-01-06T08:00:00",
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-13",
+   "action": {
+    "method": "apiAdminSwaps",
+    "limit": 2,
+    "offset": 2,
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-14",
+   "action": {
+    "method": "apiAdminSwaps",
+    "limit": 2,
+    "offset": 10,
+    "userId": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminSwaps-15",
+   "action": {
+    "method": "apiAdminSwaps",
+    "limit": 5,
+    "userId": "bob",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-1",
+   "action": {
+    "method": "apiAdminTrades"
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-2",
+   "action": {
+    "method": "apiAdminTrades",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-3",
+   "action": {
+    "method": "apiAdminTrades",
+    "coin": "USDT",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-4",
+   "action": {
+    "method": "apiAdminTrades",
+    "coin": "BTC",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-5",
+   "action": {
+    "method": "apiAdminTrades",
+    "coin": "XRP"
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-6",
+   "action": {
+    "method": "apiAdminTrades",
+    "startTime": "2026-01-03T12:00:00",
+    "endTime": "2026-01-06T12:00:00",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-7",
+   "action": {
+    "method": "apiAdminTrades",
+    "limit": 2,
+    "offset": 1,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-8",
+   "action": {
+    "method": "apiAdminTrades",
+    "limit": 1
+   }
+  },
+  {
+   "id": "api-apiAdminTrades-9",
+   "action": {
+    "method": "apiAdminTrades",
+    "startTime": "2026-01-06T00:00:00",
+    "endTime": "2026-01-06T23:59:00",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-tx-asc-null",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-tx-limit-zero",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "limit": 0
+   }
+  },
+  {
+   "id": "api-tx-offset-beyond",
+   "action": {
+    "method": "apiTransactions",
+    "user": "alice",
+    "offset": 100
+   }
+  },
+  {
+   "id": "api-tx-wide-dora",
+   "action": {
+    "method": "apiTransactions",
+    "user": "dora",
+    "ascendingByTime": true,
+    "limit": 50
+   }
+  },
+  {
+   "id": "api-tx-wide-count",
+   "action": {
+    "method": "apiTransactionsCount",
+    "user": "dora"
+   }
+  },
+  {
+   "id": "api-deposit-wide",
+   "action": {
+    "method": "apiDeposits",
+    "user": "alice",
+    "currency": "USDT",
+    "ascendingByTime": true,
+    "limit": 50
+   }
+  },
+  {
+   "id": "api-withdraw-wide",
+   "action": {
+    "method": "apiWithdraws",
+    "user": "alice",
+    "currency": "USDT",
+    "ascendingByTime": true,
+    "limit": 50
+   }
+  },
+  {
+   "id": "api-deposit-summary-wide",
+   "action": {
+    "method": "apiDepositSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-withdraw-summary-wide",
+   "action": {
+    "method": "apiWithdrawSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-trade-summary-wide",
+   "action": {
+    "method": "apiTradeSummary",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "api-admin-summary-wide",
+   "action": {
+    "method": "apiAdminSummary",
+    "userId": "dora",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-admin-trades-wide",
+   "action": {
+    "method": "apiAdminTrades",
+    "ascendingByTime": false,
+    "limit": 3
+   }
+  },
+  {
+   "id": "api-admin-swaps-wide",
+   "action": {
+    "method": "apiAdminSwaps",
+    "status": "Committed",
+    "ascendingByTime": false,
+    "limit": 3
+   }
+  },
+  {
+   "id": "api-admin-swaps-status-null",
+   "action": {
+    "method": "apiAdminSwaps",
+    "status": null,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "api-admin-swaps-expired",
+   "action": {
+    "method": "apiAdminSwaps",
+    "status": "Expired",
+    "ascendingByTime": true
+   }
+  }
+ ]
+}

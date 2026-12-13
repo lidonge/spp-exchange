@@ -1,0 +1,10 @@
+domain walletvaluation;
+phy { environment develop {
+    repository records {
+        adapter jdbcObjectRepository;
+        config default = true;
+        config appDdlTables = true;
+        config datasourceUrl = "jdbc:h2:mem:walletvaluation;DB_CLOSE_DELAY=-1";
+        config driverClassName = "org.h2.Driver";
+    }
+} }

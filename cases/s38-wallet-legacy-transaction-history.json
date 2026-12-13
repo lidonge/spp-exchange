@@ -1,0 +1,368 @@
+{
+ "name": "s38-wallet-legacy-transaction-history",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2,
+     "display_order": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4,
+     "display_order": 1
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0,
+     "display_order": 3
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice|Anderson",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol|Clark",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "dora",
+     "title": "Dora|Dunn",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "1",
+     "title": "system",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "1",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "10",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "2",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "7",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "1000",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "20",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "CASHOUT",
+     "currency": "ETH",
+     "balance": "3",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.25",
+     "version": 0
+    }
+   ],
+   "wallet_stat_exclusion": [
+    {
+     "wallet_id": 6
+    }
+   ],
+   "transaction": [
+    {
+     "source_wallet": 1,
+     "dest_wallet": 2,
+     "source_amount": "1",
+     "dest_amount": "1",
+     "transfer_ref": "legacy-1",
+     "transfer_category": "NO_CATEGORY",
+     "description": null,
+     "transaction_date": "2026-01-02 10:00:00"
+    },
+    {
+     "source_wallet": 7,
+     "dest_wallet": 1,
+     "source_amount": "22.123456789012345",
+     "dest_amount": "22.123456789012345",
+     "transfer_ref": "legacy-2",
+     "transfer_category": "DEPOSIT",
+     "description": "incoming deposit",
+     "transaction_date": "2026-01-03 10:00:00"
+    },
+    {
+     "source_wallet": 3,
+     "dest_wallet": 11,
+     "source_amount": "0.5",
+     "dest_amount": "0.5",
+     "transfer_ref": "legacy-3",
+     "transfer_category": "TRADE",
+     "description": "btc",
+     "transaction_date": "2026-01-04 10:00:00"
+    },
+    {
+     "source_wallet": 4,
+     "dest_wallet": 1,
+     "source_amount": "4",
+     "dest_amount": "4",
+     "transfer_ref": "legacy-4",
+     "transfer_category": "ORDER_CANCEL",
+     "description": null,
+     "transaction_date": "2026-01-05 10:00:00"
+    },
+    {
+     "source_wallet": 5,
+     "dest_wallet": 7,
+     "source_amount": "3",
+     "dest_amount": "3",
+     "transfer_ref": "legacy-5",
+     "transfer_category": "WITHDRAW_ACCEPT",
+     "description": "withdraw",
+     "transaction_date": "2026-01-06 10:00:00"
+    },
+    {
+     "source_wallet": 10,
+     "dest_wallet": 6,
+     "source_amount": "2",
+     "dest_amount": "2",
+     "transfer_ref": "legacy-6",
+     "transfer_category": "DEPOSIT_MANUALLY",
+     "description": "manual",
+     "transaction_date": "2026-01-07 10:00:00"
+    },
+    {
+     "source_wallet": 2,
+     "dest_wallet": 1,
+     "source_amount": "7",
+     "dest_amount": "7",
+     "transfer_ref": "legacy-7",
+     "transfer_category": "NORMAL",
+     "description": "regular incoming",
+     "transaction_date": "2026-01-08 10:00:00"
+    },
+    {
+     "source_wallet": 9,
+     "dest_wallet": 3,
+     "source_amount": "0.2",
+     "dest_amount": "0.2",
+     "transfer_ref": "legacy-8",
+     "transfer_category": "DEPOSIT",
+     "description": "btc deposit",
+     "transaction_date": "2026-01-09 10:00:00"
+    }
+   ],
+   "user_transaction": [],
+   "deposits": [],
+   "withdraws": []
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "deposit-default",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "deposit-ignores-offset-and-direction",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "alice",
+    "offset": 100,
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "deposit-destination-currency",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "alice",
+    "coin": "BTC",
+    "limit": 1
+   }
+  },
+  {
+   "id": "deposit-inclusive-end-exclusive-start",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "alice",
+    "startTime": "2026-01-03T10:00:00",
+    "endTime": "2026-01-05T10:00:00"
+   }
+  },
+  {
+   "id": "deposit-other-receiver",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "carol"
+   }
+  },
+  {
+   "id": "deposit-no-owner",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "unknown"
+   }
+  },
+  {
+   "id": "deposit-zero-limit",
+   "action": {
+    "method": "walletLegacyDeposits",
+    "user": "alice",
+    "limit": 0
+   }
+  },
+  {
+   "id": "transactions-default-desc",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice"
+   }
+  },
+  {
+   "id": "transactions-legacy-ascending",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "ascendingByTime": true
+   }
+  },
+  {
+   "id": "transactions-withdraw-direction",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "category": "WITHDRAW_ACCEPT"
+   }
+  },
+  {
+   "id": "transactions-exchange-to-own-main",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "category": "ORDER_CANCEL"
+   }
+  },
+  {
+   "id": "transactions-btc-source",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "coin": "BTC"
+   }
+  },
+  {
+   "id": "transactions-pagination-desc",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "limit": 2,
+    "offset": 1
+   }
+  },
+  {
+   "id": "transactions-inclusive-end-exclusive-start",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "startTime": "2026-01-03T10:00:00",
+    "endTime": "2026-01-05T10:00:00"
+   }
+  },
+  {
+   "id": "transactions-no-owner",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "unknown"
+   }
+  },
+  {
+   "id": "transactions-empty-page",
+   "action": {
+    "method": "walletLegacyTransactions",
+    "user": "alice",
+    "limit": 1,
+    "offset": 40
+   }
+  }
+ ]
+}

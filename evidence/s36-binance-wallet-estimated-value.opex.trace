@@ -1,0 +1,10 @@
+{"opexCommit":"c246a3cf6d1662a2e6048fc7a247add3a91c767e"}
+{"result":"DONE","reply":["7777.302825","USDT",["ETH"]],"id":"same-asset"}
+{"result":"DONE","reply":["7382.60705","EUR",["ETH"]],"id":"priced-and-zero"}
+{"result":"DONE","reply":["0","XRP",["USDT","BTC","ETH"]],"id":"none-priced"}
+{"result":"DONE","reply":["98765432109876540","USDT",[]],"id":"wide-balance"}
+{"result":"DONE","reply":["0.00000000001523373","TINY",["USDT","ETH"]],"id":"small-bid"}
+{"result":"DONE","reply":["44.625","EUR",[]],"id":"absent-quote-wallet"}
+{"result":"DONE","reply":["0","USDT",[]],"id":"zero-balance"}
+{"result":"DONE","reply":["0","BTC",[]],"id":"empty-wallet"}
+{"result":"HTTP 404","reply":null,"id":"unknown-owner"}

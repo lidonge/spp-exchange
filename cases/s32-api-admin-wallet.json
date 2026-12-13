@@ -1,0 +1,252 @@
+{
+ "name": "s32-api-admin-wallet",
+ "opexCommit": "c246a3cf6d1662a2e6048fc7a247add3a91c767e",
+ "configuration": {
+  "systemUuid": "system",
+  "tables": {
+   "currency": [
+    {
+     "symbol": "USDT",
+     "precision": 2,
+     "display_order": 2
+    },
+    {
+     "symbol": "BTC",
+     "precision": 4,
+     "display_order": 1
+    },
+    {
+     "symbol": "ETH",
+     "precision": 0,
+     "display_order": 3
+    }
+   ],
+   "wallet_owner": [
+    {
+     "uuid": "alice",
+     "title": "Alice|Anderson",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "bob",
+     "title": "Bob",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "carol",
+     "title": "Carol|Clark",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "dora",
+     "title": "Dora|Dunn",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    },
+    {
+     "uuid": "1",
+     "title": "system",
+     "level": "1",
+     "trade_allowed": true,
+     "withdraw_allowed": true,
+     "deposit_allowed": true
+    }
+   ],
+   "wallet": [
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "100",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "5",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "1",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "10",
+     "version": 0
+    },
+    {
+     "owner": 1,
+     "wallet_type": "CASHOUT",
+     "currency": "USDT",
+     "balance": "2",
+     "version": 0
+    },
+    {
+     "owner": 3,
+     "wallet_type": "MAIN",
+     "currency": "ETH",
+     "balance": "7",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "USDT",
+     "balance": "1000",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "EXCHANGE",
+     "currency": "USDT",
+     "balance": "50",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "20",
+     "version": 0
+    },
+    {
+     "owner": 5,
+     "wallet_type": "CASHOUT",
+     "currency": "ETH",
+     "balance": "3",
+     "version": 0
+    },
+    {
+     "owner": 2,
+     "wallet_type": "MAIN",
+     "currency": "BTC",
+     "balance": "0.25",
+     "version": 0
+    }
+   ],
+   "wallet_stat_exclusion": [
+    {
+     "wallet_id": 6
+    }
+   ],
+   "transaction": [],
+   "user_transaction": [],
+   "deposits": [],
+   "withdraws": []
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "wallets-default",
+   "action": {
+    "method": "apiAdminWallets"
+   }
+  },
+  {
+   "id": "wallets-currency",
+   "action": {
+    "method": "apiAdminWallets",
+    "currency": "USDT"
+   }
+  },
+  {
+   "id": "wallets-owner",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "alice"
+   }
+  },
+  {
+   "id": "wallets-owner-currency",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "alice",
+    "currency": "BTC",
+    "limit": 1,
+    "offset": 0
+   }
+  },
+  {
+   "id": "wallets-owner-page-exhausted",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "alice",
+    "limit": 1,
+    "offset": 1
+   }
+  },
+  {
+   "id": "wallets-zero-limit",
+   "action": {
+    "method": "apiAdminWallets",
+    "limit": 0
+   }
+  },
+  {
+   "id": "wallets-missing-owner",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "missing"
+   }
+  },
+  {
+   "id": "wallets-missing-currency",
+   "action": {
+    "method": "apiAdminWallets",
+    "currency": "XRP"
+   }
+  },
+  {
+   "id": "wallets-no-system",
+   "action": {
+    "method": "apiAdminWallets",
+    "excludeSystem": true
+   }
+  },
+  {
+   "id": "wallets-system",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "1"
+   }
+  },
+  {
+   "id": "wallets-system-excluded",
+   "action": {
+    "method": "apiAdminWallets",
+    "uuid": "1",
+    "excludeSystem": true
+   }
+  },
+  {
+   "id": "system-total",
+   "action": {
+    "method": "apiAdminSystemTotal"
+   }
+  },
+  {
+   "id": "users-total",
+   "action": {
+    "method": "apiAdminUsersTotal"
+   }
+  }
+ ]
+}

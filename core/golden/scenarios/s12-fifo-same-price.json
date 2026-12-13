@@ -1,0 +1,83 @@
+{
+ "name": "s12-fifo-same-price",
+ "description": "Time priority inside one price level: three asks at 100 are filled in arrival order, the third partially.",
+ "pairs": [
+  {
+   "pair": "BTC_USDT",
+   "leftFraction": "0.001",
+   "rightFraction": "0.01"
+  }
+ ],
+ "users": {
+  "alice": {
+   "balances": {
+    "BTC": "10"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  },
+  "bob": {
+   "balances": {
+    "BTC": "10"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  },
+  "carol": {
+   "balances": {
+    "BTC": "10"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  },
+  "dave": {
+   "balances": {
+    "USDT": "10000"
+   },
+   "makerFee": "0",
+   "takerFee": "0"
+  }
+ },
+ "commands": [
+  {
+   "op": "new",
+   "ref": "a1",
+   "user": "alice",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "b1",
+   "user": "bob",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "c1",
+   "user": "carol",
+   "side": "ASK",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "1",
+   "price": "100"
+  },
+  {
+   "op": "new",
+   "ref": "d1",
+   "user": "dave",
+   "side": "BID",
+   "type": "LIMIT",
+   "tif": "GTC",
+   "qty": "2.5",
+   "price": "100"
+  }
+ ]
+}

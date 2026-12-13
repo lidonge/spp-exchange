@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="walletlimits">
+  <!-- Wallet level: the most specific withdraw limit (wallet, then owner and asset and kind, then level), with the wallet's own activity. -->
+  <select id="walletLimitEvidence" resultType="result">
+    select l.dailyTotal, l.dailyCount, l.monthlyTotal, l.monthlyCount, true as present,
+      (select count(1) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceAccount = #{inquiry.account} and t.postedAt &gt;= #{inquiry.dayStart} and t.postedAt &lt;= #{inquiry.now}) as dayCount,
+      (select coalesce(sum(t.sourceAmount), 0) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceAccount = #{inquiry.account} and t.postedAt &gt;= #{inquiry.dayStart} and t.postedAt &lt;= #{inquiry.now}) as dayVolume,
+      (select count(1) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceAccount = #{inquiry.account} and t.postedAt &gt;= #{inquiry.monthStart} and t.postedAt &lt;= #{inquiry.now}) as monthCount,
+      (select coalesce(sum(t.sourceAmount), 0) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceAccount = #{inquiry.account} and t.postedAt &gt;= #{inquiry.monthStart} and t.postedAt &lt;= #{inquiry.now}) as monthVolume
+    from WITHDRAW_LIMITS l
+    where l.action = 'WITHDRAW' and l.asset = #{inquiry.asset}
+      and ((l.owner = #{inquiry.owner} and l.account = #{inquiry.account})
+        or (l.owner = #{inquiry.owner} and l.kind = #{inquiry.kind})
+        or (l.level = #{inquiry.level} and l.kind = #{inquiry.kind}))
+    order by case when l.account = #{inquiry.account} then 1 when l.owner = #{inquiry.owner} then 2 else 3 end
+    limit 1
+  </select>
+  <!-- Owner level: every withdraw limit of the owner and of its level, each with the owner's activity in the main currency. -->
+  <select id="ownerLimitEvidence" resultType="result">
+    select l.dailyTotal, l.dailyCount, l.monthlyTotal, l.monthlyCount, true as present,
+      (select count(1) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceKind = l.kind and t.asset = #{inquiry.mainAsset} and t.postedAt &gt;= #{inquiry.dayStart} and t.postedAt &lt;= #{inquiry.now}) as dayCount,
+      (select coalesce(sum(t.sourceAmount), 0) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceKind = l.kind and t.asset = #{inquiry.mainAsset} and t.postedAt &gt;= #{inquiry.dayStart} and t.postedAt &lt;= #{inquiry.now}) as dayVolume,
+      (select count(1) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceKind = l.kind and t.asset = #{inquiry.mainAsset} and t.postedAt &gt;= #{inquiry.monthStart} and t.postedAt &lt;= #{inquiry.now}) as monthCount,
+      (select coalesce(sum(t.sourceAmount), 0) from WALLET_LEDGER t where t.sourceOwner = #{inquiry.owner} and t.sourceKind = l.kind and t.asset = #{inquiry.mainAsset} and t.postedAt &gt;= #{inquiry.monthStart} and t.postedAt &lt;= #{inquiry.now}) as monthVolume
+    from WITHDRAW_LIMITS l
+    where l.action = 'WITHDRAW'
+      and (l.owner = #{inquiry.owner} or (l.level = #{inquiry.level} and l.owner is null))
+  </select>
+</mapper>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="apipayments">
+  <select id="findApiPayments" resultType="result">
+    select paymentReference, holder, ownerName, paymentKind, currency, amount, appliedFee, destAmount, destSymbol,
+      address, network, note, transactionReference, statusReason, status, applicator, paymentType, attachment,
+      createdAt, updatedAt, transferMethod, otpRequired
+    from API_PAYMENT_HISTORY
+    where paymentKind = #{paymentHistoryFilter.paymentKind}
+    <if test="!paymentHistoryFilter.adminSearch">
+      and ((paymentKind = 'DEPOSIT' and status in ('DONE', 'INVALID')) or (paymentKind = 'WITHDRAW' and status != 'REQUESTED'))
+    </if>
+    <if test="paymentHistoryFilter.holder != null">and holder = #{paymentHistoryFilter.holder}</if>
+    <if test="paymentHistoryFilter.currency != null">and currency = #{paymentHistoryFilter.currency}</if>
+    <if test="paymentHistoryFilter.reference != null">and paymentReference = #{paymentHistoryFilter.reference}</if>
+    <if test="paymentHistoryFilter.address != null">and address = #{paymentHistoryFilter.address}</if>
+    <if test="paymentHistoryFilter.transactionReference != null">and transactionReference = #{paymentHistoryFilter.transactionReference}</if>
+    <if test="paymentStatuses != null and !paymentStatuses.isEmpty()">
+      and status in <foreach collection="paymentStatuses" item="item" open="(" separator="," close=")">#{item.code}</foreach>
+    </if>
+    <if test="paymentHistoryFilter.startTime != null">and createdAt &gt; #{paymentHistoryFilter.startTime}</if>
+    <if test="paymentHistoryFilter.endTime != null">and createdAt &lt;= #{paymentHistoryFilter.endTime}</if>
+    order by createdAt <if test="!paymentHistoryFilter.ascending">desc</if>
+    limit #{paymentHistoryFilter.limit} offset #{paymentHistoryFilter.offset}
+  </select>
+</mapper>

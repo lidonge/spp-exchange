@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="walletvaluation">
+  <sql id="balances">
+    select w.asset, min(w.registrationOrder) as firstWallet,
+      sum(case when w.walletType = 'MAIN' then trunc(w.balance, cast(w.precisionDigits as integer)) else 0 end) as free
+    from VALUATION_WALLETS w
+    where w.owner = #{valuationRequest.owner}
+    group by w.asset
+  </sql>
+  <select id="sumWalletValuation" resultType="result">
+    select coalesce(sum(
+      (case when b.free = trunc(b.free) then b.free else cast(cast(b.free as double precision) as decfloat) end) *
+      case when upper(b.asset) = #{valuationRequest.quote} then 1 else m.bid end
+    ), 0) as estimatedValue,
+    (select count(*) from VALUATION_OWNERS o where o.owner = #{valuationRequest.owner}) as ownerCount
+    from (<include refid="balances"/>) b
+    left join VALUATION_BIDS m on m.pair = concat(upper(b.asset), '_', #{valuationRequest.quote})
+  </select>
+  <select id="findUnpricedAssets" resultType="result">
+    select b.asset from (<include refid="balances"/>) b
+    left join VALUATION_BIDS m on m.pair = concat(upper(b.asset), '_', #{valuationRequest.quote})
+    where upper(b.asset) != #{valuationRequest.quote} and (m.bid is null or m.bid = 0)
+    order by b.firstWallet
+  </select>
+</mapper>

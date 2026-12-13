@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="apiactivity">
+  <select id="findDailyActivity" resultType="result">
+    select activityDay,
+      sum(case when activityKind = 'balance' then amount else 0 end) as totalBalance,
+      sum(case when activityKind = 'withdraw' then amount else 0 end) as totalWithdraw,
+      sum(case when activityKind = 'deposit' then amount else 0 end) as totalDeposit,
+      sum(case when activityKind = 'trade' then amount else 0 end) as totalTrade,
+      0 as totalOrder
+    from (
+      select activityDay, activityKind, amount,
+        row_number() over (partition by activityDay, activityKind order by sourceOrder desc) as lastForDay
+      from API_ACTIVITY_SAMPLES where holder = #{activityLookup.holder}
+    ) samples
+    where lastForDay = 1
+    group by activityDay
+    order by activityDay
+  </select>
+</mapper>

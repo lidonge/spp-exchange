@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="walletlegacyhistory">
+  <sql id="timeFilters">
+    <if test="legacyHistoryFilter.fromTime != null">and t.postedAt &gt; #{legacyHistoryFilter.fromTime}</if>
+    <if test="legacyHistoryFilter.throughTime != null">and t.postedAt &lt;= #{legacyHistoryFilter.throughTime}</if>
+  </sql>
+  <select id="findLegacyDeposits" resultType="result">
+    select t.transferNumber, w.currency, w.walletType, t.amount, t.description, t.reference, t.postedAt, t.category
+    from LEDGER_TRANSFERS t join LEDGER_WALLETS w on w.walletNumber = t.destinationWallet
+    where w.holder = #{legacyHistoryFilter.holder} and t.reference is not null
+    <if test="legacyHistoryFilter.currency != null">and w.currency = #{legacyHistoryFilter.currency}</if>
+    <include refid="timeFilters"/>
+    limit #{legacyHistoryFilter.limit}
+  </select>
+  <select id="findLegacyTransfers" resultType="result">
+    select t.transferNumber, src.walletType as sourceType, dst.walletType as destinationType, src.holder as sender, dst.holder as receiver,
+      src.currency, t.amount, t.description, t.reference, t.postedAt, t.category,
+      case when src.holder = #{legacyHistoryFilter.holder} and src.holder != dst.holder then true else false end as withdrawal
+    from LEDGER_TRANSFERS t
+    join LEDGER_WALLETS src on src.walletNumber = t.sourceWallet
+    join LEDGER_WALLETS dst on dst.walletNumber = t.destinationWallet
+    where (src.holder = #{legacyHistoryFilter.holder} or dst.holder = #{legacyHistoryFilter.holder})
+    <if test="legacyHistoryFilter.currency != null">and src.currency = #{legacyHistoryFilter.currency}</if>
+    <if test="legacyHistoryFilter.category != null">and t.category = #{legacyHistoryFilter.category}</if>
+    <include refid="timeFilters"/>
+    <if test="!legacyHistoryFilter.ascending">order by t.postedAt desc</if>
+    limit #{legacyHistoryFilter.limit} offset #{legacyHistoryFilter.offset}
+  </select>
+</mapper>
