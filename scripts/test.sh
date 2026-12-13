@@ -12,7 +12,8 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 export PATH="$JAVA_HOME/bin:$PATH"
 work=${SPP_WORK:-$root/.work}
 rm -rf "$work"; mkdir -p "$work/traces" "$work/tmp"
-export TMPDIR="$work/tmp" JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Djava.io.tmpdir=$work/tmp"
+# The recorded OPEX traces hold local timestamps taken in UTC+8; pin the zone so the replay does not depend on the machine.
+export TMPDIR="$work/tmp" JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Djava.io.tmpdir=$work/tmp -Duser.timezone=Asia/Shanghai"
 M2=${MAVEN_REPO:-$HOME/.m2/repository}
 mvn_opts=(-B -ntp -q "-Dmaven.repo.local=$M2")
 want=" $* "
