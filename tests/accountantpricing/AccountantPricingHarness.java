@@ -8,8 +8,7 @@ import com.servpp.generated.accountantpricing.service.SimpleChooseAccountantRate
 import com.servpp.generated.accountantpricing.service.SimplePlanAccountantQuoteRefresh;
 import com.servpp.generated.accountantpricing.service.SimplePrepareAccountantRate;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -29,13 +28,7 @@ public final class AccountantPricingHarness {
         var mapper = new ObjectMapper();
         var fixture = mapper.readTree(Path.of(args[0]).toFile());
         var source = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:accountantpricing;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(source, mapper, ignored -> null);
-        var generated = runtime.getGeneratedServiceRuntime();
-        var services = DefaultServiceContainer.getInstance();
-        generated.register(services, new SimpleChooseAccountantQuotes());
-        generated.register(services, new SimpleChooseAccountantRate());
-        generated.register(services, new SimplePlanAccountantQuoteRefresh());
-        generated.register(services, new SimplePrepareAccountantRate());
+        var runtime = GeneratedApp.boot(source, mapper).installOnlyApplication();
         try (var writer = Files.newBufferedWriter(Path.of(args[1]))) {
             for (var checkpoint : fixture.get("checkpoints")) {
                 var input = checkpoint.path("action");
@@ -65,14 +58,14 @@ public final class AccountantPricingHarness {
         }
     }
 
-    static void refresh(LocalGeneratedServiceRuntime runtime, String tradeQuote, String withdrawQuote,
+    static void refresh(GeneratedApp runtime, String tradeQuote, String withdrawQuote,
                         Function<String, List<Price>> wallet, Consumer<Rate> writer) {
         var settings = new AccountantQuoteSettings();
         settings.setTradeQuote(tradeQuote);
         settings.setWithdrawQuote(withdrawQuote);
         var plan = new PlanAccountantQuoteRefreshRequest();
         plan.setAccountantQuoteSettings(settings);
-        runtime.executeGeneratedService("planAccountantQuoteRefresh", plan);
+        runtime.execute("planAccountantQuoteRefresh", plan);
         var quotes = Boolean.TRUE.equals(settings.getRefreshWithdrawQuote()) ? List.of(tradeQuote, withdrawQuote) : List.of(tradeQuote);
         for (String quote : quotes) {
             for (Price price : wallet.apply(quote)) {
@@ -80,7 +73,7 @@ public final class AccountantPricingHarness {
                 rate.setSellPrice(price.sell());
                 var request = new PrepareAccountantRateRequest();
                 request.setAccountantSellRate(rate);
-                runtime.executeGeneratedService("prepareAccountantRate", request);
+                runtime.execute("prepareAccountantRate", request);
                 writer.accept(new Rate(price.base(), quote, rate.getEffectiveRate()));
             }
         }

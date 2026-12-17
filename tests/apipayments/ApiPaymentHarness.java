@@ -7,8 +7,7 @@ import com.servpp.generated.apipayments.model.ReadApiPaymentsRequest;
 import com.servpp.generated.apipayments.service.SimpleFindApiPayments;
 import com.servpp.generated.apipayments.service.SimpleReadApiPayments;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -27,18 +26,8 @@ public final class ApiPaymentHarness {
     public static void main(String[] args) throws Exception {
         var fixture = MAPPER.readTree(Path.of(args[0]).toFile());
         var source = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:apipayments;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(source, MAPPER, ignored -> null);
+        var runtime = GeneratedApp.boot(source, MAPPER).installOnlyApplication();
         var resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var services = DefaultServiceContainer.getInstance();
-        var generated = runtime.getGeneratedServiceRuntime();
-        generated.register(services, new SimpleFindApiPayments());
-        generated.register(services, new SimpleReadApiPayments());
         try (var connection = source.getConnection()) {
             seed(connection, fixture.path("configuration").path("tables"));
         }
@@ -57,7 +46,7 @@ public final class ApiPaymentHarness {
                 if (status != null && status.isArray()) status.forEach(value -> statuses.add(status(value.asText())));
                 else if (status != null && !status.isNull()) statuses.add(status(status.asText()));
                 request.setPaymentStatuses(statuses);
-                runtime.executeGeneratedService("readApiPayments", request);
+                runtime.execute("readApiPayments", request);
                 var rows = request.getPaymentHistoryRecords().stream().map(payment -> response(payment, admin, deposit)).toList();
                 writer.write(MAPPER.writeValueAsString(Map.of("id", checkpoint.path("id").asText(), "result", "DONE", "reply", rows)));
                 writer.newLine();

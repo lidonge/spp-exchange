@@ -2,8 +2,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.servpp.service.Service;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 import com.servpp.service.trace.ExecutionTrace;
 
 import java.io.File;
@@ -28,19 +27,8 @@ public class WalletHistoryHarness {
         Path resources = Path.of(args[2]);
         Path classes = Path.of(args[3]);
         var dataSource = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:wallethistory;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(dataSource, MAPPER, ignored -> null);
-        try (var catalog = Files.newInputStream(resources.resolve("META-INF/spp/app-ddl.properties"))) { runtime.loadAppDdlCatalog(catalog); }
-        try (var physical = Files.newInputStream(resources.resolve("META-INF/spp/physical.properties"))) { runtime.loadPhysicalRuntimeCatalog(physical); }
+        var runtime = GeneratedApp.boot(dataSource, MAPPER).installOnlyApplication();
         var loader = Thread.currentThread().getContextClassLoader();
-        var generated = runtime.getGeneratedServiceRuntime();
-        var services = DefaultServiceContainer.getInstance();
-        try (var files = Files.walk(classes.resolve("com/servpp/generated/wallethistory/service"))) {
-            for (Path file : files.filter(f -> f.getFileName().toString().startsWith("Simple") && f.toString().endsWith(".class")
-                    && !f.getFileName().toString().contains("$")).sorted(Comparator.comparing((Path f) -> f.getFileName().toString().startsWith("SimpleRead")).thenComparing(Path::toString)).toList()) {
-                String name = file.getFileName().toString().replace(".class", "");
-                generated.register(services, (Service) loader.loadClass(PKG + "service." + name).getConstructor().newInstance());
-            }
-        }
         JsonNode tables = fixture.get("configuration").get("tables");
         var owners = new ArrayList<String[]>();
         try (Connection c = dataSource.getConnection()) {
@@ -187,7 +175,7 @@ public class WalletHistoryHarness {
                 String result = "DONE";
                 Object reply = null;
                 try (var capture = ExecutionTrace.capture()) {
-                    try { runtime.executeGeneratedService(decap(scenario), request); } catch (RuntimeException failure) { result = "ERROR:" + failure; }
+                    try { runtime.execute(decap(scenario), request); } catch (RuntimeException failure) { result = "ERROR:" + failure; }
                     if (result.equals("DONE") && capture.failure() != null) result = String.valueOf(capture.failure().message());
                 }
                 if (result.equals("DONE")) {

@@ -6,8 +6,7 @@ import com.servpp.generated.walletwithdraw.model.WithdrawalLookup;
 import com.servpp.generated.walletwithdraw.service.SimpleLookupWithdrawal;
 import com.servpp.generated.walletwithdraw.service.SimpleReadWithdrawal;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -23,18 +22,8 @@ public final class WalletWithdrawHarness {
     public static void main(String[] args) throws Exception {
         JsonNode fixture = MAPPER.readTree(Path.of(args[0]).toFile());
         var source = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:walletwithdraw;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(source, MAPPER, ignored -> null);
+        var runtime = GeneratedApp.boot(source, MAPPER).installOnlyApplication();
         Path resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var services = DefaultServiceContainer.getInstance();
-        var generated = runtime.getGeneratedServiceRuntime();
-        generated.register(services, new SimpleLookupWithdrawal());
-        generated.register(services, new SimpleReadWithdrawal());
 
         try (var connection = source.getConnection()) {
             for (JsonNode withdrawal : fixture.path("configuration").path("tables").path("withdraws")) {
@@ -48,7 +37,7 @@ public final class WalletWithdrawHarness {
                 var request = new ReadWithdrawalRequest();
                 request.setWithdrawalLookup(lookup);
                 request.setWithdrawals(new ArrayList<>());
-                runtime.executeGeneratedService("readWithdrawal", request);
+                runtime.execute("readWithdrawal", request);
                 var row = new LinkedHashMap<String, Object>();
                 row.put("id", checkpoint.get("id").asText());
                 boolean found = !request.getWithdrawals().isEmpty();

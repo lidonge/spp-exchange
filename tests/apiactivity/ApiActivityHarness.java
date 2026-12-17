@@ -5,8 +5,7 @@ import com.servpp.generated.apiactivity.model.ReadDailyActivityRequest;
 import com.servpp.generated.apiactivity.service.SimpleFindDailyActivity;
 import com.servpp.generated.apiactivity.service.SimpleReadDailyActivity;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -23,18 +22,8 @@ public final class ApiActivityHarness {
         var mapper = new ObjectMapper();
         var fixture = mapper.readTree(Path.of(args[0]).toFile());
         var source = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:apiactivity;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(source, mapper, ignored -> null);
+        var runtime = GeneratedApp.boot(source, mapper).installOnlyApplication();
         Path resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var generated = runtime.getGeneratedServiceRuntime();
-        var services = DefaultServiceContainer.getInstance();
-        generated.register(services, new SimpleFindDailyActivity());
-        generated.register(services, new SimpleReadDailyActivity());
         try (var connection = source.getConnection()) {
             seed(connection, fixture.path("configuration").path("activity"));
         }
@@ -45,7 +34,7 @@ public final class ApiActivityHarness {
                 var request = new ReadDailyActivityRequest();
                 request.setActivityLookup(lookup);
                 request.setActivityTotals(new ArrayList<>());
-                runtime.executeGeneratedService("readDailyActivity", request);
+                runtime.execute("readDailyActivity", request);
                 var days = request.getActivityTotals().stream().map(row -> List.of(row.getActivityDay().longValueExact(),
                         plain(row.getTotalBalance()), plain(row.getTotalWithdraw()), plain(row.getTotalDeposit()),
                         plain(row.getTotalTrade()), plain(row.getTotalOrder()))).toList();

@@ -7,8 +7,7 @@ import com.servpp.generated.walletlegacyhistory.model.ReadLegacyDepositsRequest;
 import com.servpp.generated.walletlegacyhistory.model.ReadLegacyTransactionsRequest;
 import com.servpp.service.Service;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -30,24 +29,8 @@ public final class LegacyHistoryHarness {
     public static void main(String[] args) throws Exception {
         JsonNode fixture = MAPPER.readTree(Path.of(args[0]).toFile());
         var dataSource = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:walletlegacyhistory;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(dataSource, MAPPER, ignored -> null);
+        var runtime = GeneratedApp.boot(dataSource, MAPPER).installOnlyApplication();
         Path resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var services = DefaultServiceContainer.getInstance();
-        try (var classes = Files.list(Path.of(args[3]).resolve(PACKAGE.replace('.', '/')))) {
-            for (Path path : classes.sorted(Comparator.comparing(path -> path.getFileName().toString().startsWith("SimpleRead"))).toList()) {
-                String name = path.getFileName().toString();
-                if (name.startsWith("Simple") && name.endsWith(".class") && !name.contains("$")) {
-                    var service = Class.forName(PACKAGE + name.substring(0, name.length() - 6));
-                    runtime.getGeneratedServiceRuntime().register(services, (Service) service.getConstructor().newInstance());
-                }
-            }
-        }
         try (var connection = dataSource.getConnection()) {
             seed(connection, fixture.get("configuration").get("tables"));
         }
@@ -79,11 +62,11 @@ public final class LegacyHistoryHarness {
         return filter;
     }
 
-    private static List<Map<String, Object>> deposits(LocalGeneratedServiceRuntime runtime, LegacyHistoryFilter filter) {
+    private static List<Map<String, Object>> deposits(GeneratedApp runtime, LegacyHistoryFilter filter) {
         var request = new ReadLegacyDepositsRequest();
         request.setLegacyHistoryFilter(filter);
         request.setLegacyDeposits(new ArrayList<>());
-        runtime.executeGeneratedService("readLegacyDeposits", request);
+        runtime.execute("readLegacyDeposits", request);
         return request.getLegacyDeposits().stream().sorted(Comparator.comparing(LegacyDeposit::getTransferNumber)).map(row -> {
             var reply = common(row.getTransferNumber(), row.getCurrency(), row.getAmount(), row.getDescription(), row.getReference(), row.getPostedAt(), row.getCategory());
             reply.put("wallet", row.getWalletType());
@@ -91,11 +74,11 @@ public final class LegacyHistoryHarness {
         }).toList();
     }
 
-    private static List<Map<String, Object>> transactions(LocalGeneratedServiceRuntime runtime, LegacyHistoryFilter filter) {
+    private static List<Map<String, Object>> transactions(GeneratedApp runtime, LegacyHistoryFilter filter) {
         var request = new ReadLegacyTransactionsRequest();
         request.setLegacyHistoryFilter(filter);
         request.setLegacyTransfers(new ArrayList<>());
-        runtime.executeGeneratedService("readLegacyTransactions", request);
+        runtime.execute("readLegacyTransactions", request);
         var rows = request.getLegacyTransfers().stream();
         if (Boolean.TRUE.equals(filter.getAscending())) rows = rows.sorted(Comparator.comparing(LegacyTransfer::getTransferNumber));
         return rows.map(row -> {

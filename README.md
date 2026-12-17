@@ -48,9 +48,9 @@ Counted with `scripts/loc.py`, which counts code lines only, so layout does not 
 
 | Part | Declarations | Logic | Total |
 | --- | ---: | ---: | ---: |
-| Trading core (`spp/trading`) | 95 | 226 | 321 |
+| Trading core (`spp/trading`) | 98 | 235 | 333 |
 | All other domains (ten domains) | 406 | 169 | 575 |
-| Whole repository | 501 | 395 | 896 |
+| Whole repository | 504 | 404 | 908 |
 
 ## Not in this repository
 
