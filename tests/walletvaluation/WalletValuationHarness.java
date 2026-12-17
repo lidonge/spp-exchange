@@ -6,8 +6,7 @@ import com.servpp.generated.walletvaluation.model.ValuationRequest;
 import com.servpp.generated.walletvaluation.model.ValuationTotal;
 import com.servpp.service.Service;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 import com.servpp.service.trace.ExecutionTrace;
 
 import java.math.BigDecimal;
@@ -30,24 +29,8 @@ public final class WalletValuationHarness {
     public static void main(String[] args) throws Exception {
         JsonNode fixture = MAPPER.readTree(Path.of(args[0]).toFile());
         var dataSource = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:walletvaluation;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(dataSource, MAPPER, ignored -> null);
+        var runtime = GeneratedApp.boot(dataSource, MAPPER).installOnlyApplication();
         Path resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var services = DefaultServiceContainer.getInstance();
-        try (var classes = Files.list(Path.of(args[3]).resolve(PACKAGE.replace('.', '/')))) {
-            for (Path path : classes.sorted(Comparator.comparing(path -> path.getFileName().toString().startsWith("SimpleEstimate"))).toList()) {
-                String name = path.getFileName().toString();
-                if (name.startsWith("Simple") && name.endsWith(".class") && !name.contains("$")) {
-                    var service = Class.forName(PACKAGE + name.substring(0, name.length() - 6));
-                    runtime.getGeneratedServiceRuntime().register(services, (Service) service.getConstructor().newInstance());
-                }
-            }
-        }
         try (var connection = dataSource.getConnection()) {
             seed(connection, fixture.get("configuration"));
         }
@@ -65,7 +48,7 @@ public final class WalletValuationHarness {
                 var reply = new LinkedHashMap<String, Object>();
                 reply.put("id", checkpoint.get("id").asText());
                 try (var capture = ExecutionTrace.capture()) {
-                    runtime.executeGeneratedService("estimateWalletValue", request);
+                    runtime.execute("estimateWalletValue", request);
                     if (capture.failure() == null) {
                         reply.put("result", "DONE");
                         reply.put("reply", List.of(request.getValuationTotal().getEstimatedValue().stripTrailingZeros().toPlainString(), quote,

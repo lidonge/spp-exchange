@@ -6,8 +6,7 @@ import com.servpp.generated.apiswapcount.model.SwapCountFilter;
 import com.servpp.generated.apiswapcount.service.SimpleCountSwapReservations;
 import com.servpp.generated.apiswapcount.service.SimpleReadUserSwapCount;
 import com.servpp.service.jdbc.DriverManagerJdbcDataSource;
-import com.servpp.service.runtime.LocalGeneratedServiceRuntime;
-import com.servpp.service.server.DefaultServiceContainer;
+import com.servpp.service.test.GeneratedApp;
 
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -21,18 +20,8 @@ public final class ApiSwapCountHarness {
         var mapper = new ObjectMapper();
         var fixture = mapper.readTree(Path.of(args[0]).toFile());
         var source = new DriverManagerJdbcDataSource("org.h2.Driver", "jdbc:h2:mem:apiswapcount;DB_CLOSE_DELAY=-1", null, null);
-        var runtime = LocalGeneratedServiceRuntime.jsonSnapshots(source, mapper, ignored -> null);
+        var runtime = GeneratedApp.boot(source, mapper).installOnlyApplication();
         Path resources = Path.of(args[2]).resolve("META-INF/spp");
-        try (var catalog = Files.newInputStream(resources.resolve("app-ddl.properties"))) {
-            runtime.loadAppDdlCatalog(catalog);
-        }
-        try (var physical = Files.newInputStream(resources.resolve("physical.properties"))) {
-            runtime.loadPhysicalRuntimeCatalog(physical);
-        }
-        var services = DefaultServiceContainer.getInstance();
-        var generated = runtime.getGeneratedServiceRuntime();
-        generated.register(services, new SimpleCountSwapReservations());
-        generated.register(services, new SimpleReadUserSwapCount());
         try (var connection = source.getConnection(); var insert = connection.prepareStatement("""
                 insert into API_SWAP_RESERVATIONS (reference, holder, sourceAsset, destinationAsset, reservedAt, status)
                 values (?, ?, ?, ?, ?, ?)
@@ -61,7 +50,7 @@ public final class ApiSwapCountHarness {
                 var request = new ReadUserSwapCountRequest();
                 request.setSwapCountFilter(filter);
                 request.setSwapCount(new SwapCount());
-                runtime.executeGeneratedService("readUserSwapCount", request);
+                runtime.execute("readUserSwapCount", request);
                 writer.write(mapper.writeValueAsString(Map.of("id", text(checkpoint, "id"), "result", "DONE",
                         "reply", request.getSwapCount().getTotal().longValueExact())));
                 writer.newLine();

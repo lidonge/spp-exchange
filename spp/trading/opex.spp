@@ -42,6 +42,9 @@ Entity Market short market {
     Position feeQuote;
     Position feeBase;
 }
+Role MarketBook short book { String(16) symbol; }
+take Market as MarketBook { mapsame; }
+
 Entity TraderContract short contract {
     String(24) trader;
     decimal(30,10) creditLine;
@@ -86,6 +89,7 @@ Role OrderPlan short plan {
     boolean buy;
     boolean live;
     decimal(30,10) bound;
+    MarketBook book;
 }
 Role OrderFill short fill {
     business("Resting order identifier") String(64) makerOrderId;
@@ -106,6 +110,9 @@ Role OrderTicket short ticket {
 }
 
 atomic query findMarket(Market, OrderRequest);
+atomic query findStoredMarket(Market);
+atomic query findOrderMarket(Market, OrderRequest);
+atomic query lockOrderBook(MarketBook, OrderRequest);
 atomic query findStoredPosition(Position);
 atomic query findPayPosition(PayPosition, OrderRequest);
 atomic query findReceivePosition(ReceivePosition, OrderRequest);
@@ -146,7 +153,11 @@ atomic check checkRates(TraderContract) {
     require(contract.makerRate >= 0 && contract.makerRate < 1
          && contract.takerRate >= 0 && contract.takerRate < 1, OrderError.INVALID_RATE);
 }
+atomic check checkPayAccount(PayPosition) {
+    require(pay, OrderError.PAY_ACCOUNT_NOT_FOUND);
+}
 atomic calculate derivePlan(OrderRequest, Market, PayPosition, OrderPlan) {
+    plan.book = new MarketBook();
     plan.market = market.symbol;
     plan.live = true;
     plan.bound = request.price;
@@ -298,19 +309,22 @@ quantum update refundResting(OrderRequest, BookOrder, OrderTicket) {
 }
 
 Scenario placeLimitOrder(OrderRequest, Market, TraderContract, PayPosition, ReceivePosition,
-        FeeQuoteAccount, FeeBaseAccount, OrderPlan, MakerOrder[],
-        BookOrder[], OrderTicket) {
+        FeeQuoteAccount, FeeBaseAccount, OrderPlan, MakerOrder[], BookOrder[], OrderTicket) {
+    findOrderMarket(market, request);
+    checkMarketKnown(market);
+    checkLimitOrder(request, market);
+    findPayPosition(pay, request);
+    checkPayAccount(pay);
+    derivePlan(request, market, pay, plan);
     transaction {
-        findMarket(market, request);
-        checkMarketKnown(market),breakTransaction;
-        checkLimitOrder(request, market),breakTransaction;
+        // Serialize the opposite-book lookup and insert, including when no makers match.
+        lockOrderBook(plan.book, request);
         findPayPosition(pay, request);
         findReceivePosition(receive, request);
         checkOrderAccounts(request, pay, receive),breakTransaction;
         checkDirection(market, pay, receive),breakTransaction;
         findTraderContract(contract, request);
         checkRates(contract),breakTransaction;
-        derivePlan(request, market, pay, plan);
         checkFunding(request, plan, contract, pay),breakTransaction;
         checkTicks(request, market),breakTransaction;
         checkTif(request),breakTransaction;

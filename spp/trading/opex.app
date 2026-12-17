@@ -1,4 +1,5 @@
 domain opex;
+nullable OrderRequest.quantity, OrderRequest.price, OrderRequest.budget;
 
 application opexApp {
     environment develop {
@@ -39,6 +40,9 @@ quantumStore values { attribute Position.balance; attribute BookOrder.held; attr
 scope {
     local {
         repository market where (symbol == request.symbol) using orderPool for update optional findMarket;
+        repository market where (symbol == request.symbol) using orderPool optional findOrderMarket;
+        findStoredMarket;
+        repository book where (symbol == request.symbol) using orderPool for update optional lockOrderBook;
         findStoredPosition;
         repository pay where (account == request.payAccount) using orderPool optional findPayPosition;
         repository receive where (account == request.receiveAccount) using orderPool optional findReceivePosition;
